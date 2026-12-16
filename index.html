@@ -16,6 +16,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css" integrity="sha512-v8QQ0YQ3H4K6Ic3PJkym91KoeNT5S3PnDKvqnwqFD1oiqIl653crGZplPdU5KKtHjO0QKcQ2aUlQZYjHczkmGw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css" integrity="sha512-DzC7h7+bDlpXPDQsX/0fShhf1dLxXlHuhPBkBo/5wJWRoTU6YL7moeiNoej6q3wh5ti78C57Tu1JwTNlcgHSjg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/brands.min.css" integrity="sha512-58P9Hy7II0YeXLv+iFiLCv1rtLW47xmiRpC1oFafeKNShp8V5bKV/ciVtYqbk2YfxXQMt58DjNfkXFOn62xE+g==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pos.css">
   <link rel="stylesheet" href="css/shop.css">
@@ -25,8 +28,8 @@
   <header class="shop-top" id="top">
     <a class="shop-brand" href="#"><img src="assets/img/logo.webp" alt="Logo"><span id="tName">Tiệm Trà MER</span></a>
     <span class="grow"></span>
-    <button class="btn btn-ghost btn-sm" id="myOrdersBtn" hidden>🧾 <span class="hide-xs">Đơn của tôi</span> <span class="count-dot" id="myCount" hidden></span></button>
-    <button class="btn btn-primary btn-sm" id="cartBtn">🛒 <span id="cartCount">0</span></button>
+    <button class="btn btn-ghost btn-sm" id="myOrdersBtn" hidden><i class="fa-solid fa-receipt"></i> <span class="hide-xs">Đơn của tôi</span> <span class="count-dot" id="myCount" hidden></span></button>
+    <button class="btn btn-primary btn-sm" id="cartBtn"><i class="fa-solid fa-cart-shopping"></i> <span id="cartCount">0</span></button>
   </header>
 
   <section class="hero">
@@ -36,12 +39,12 @@
         <h1 id="hName">Tiệm Trà MER</h1>
         <p class="hero-slogan" id="hSlogan">Trà sữa & trà trái cây pha mới mỗi ngày</p>
         <div class="hero-meta">
-          <div>📍 <span id="hAddr"></span></div>
-          <div>🕘 <span id="hHours"></span></div>
+          <div><i class="fa-solid fa-location-dot"></i> <span id="hAddr"></span></div>
+          <div><i class="fa-solid fa-clock"></i> <span id="hHours"></span></div>
         </div>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#menu">Đặt món ngay</a>
-          <a class="btn btn-outline btn-lg" id="callBtn" href="#">📞 Gọi quán</a>
+          <a class="btn btn-outline btn-lg" id="callBtn" href="#"><i class="fa-solid fa-phone"></i> Gọi quán</a>
         </div>
       </div>
       <img class="hero-bear" src="assets/img/logo.webp" alt="" width="256" height="256">
@@ -71,7 +74,7 @@
         <h3>Ghé quán</h3>
         <p class="mt-2" id="iAddr"></p>
         <p class="muted small" id="iNote"></p>
-        <a class="btn btn-soft btn-sm mt-3" id="mapBtn" target="_blank" rel="noopener">🗺 Chỉ đường Google Maps</a>
+        <a class="btn btn-soft btn-sm mt-3" id="mapBtn" target="_blank" rel="noopener"><i class="fa-solid fa-map-location-dot"></i> Chỉ đường Google Maps</a>
       </div>
       <div class="card">
         <h3>Giờ mở cửa</h3>

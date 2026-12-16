@@ -13,6 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css" integrity="sha512-v8QQ0YQ3H4K6Ic3PJkym91KoeNT5S3PnDKvqnwqFD1oiqIl653crGZplPdU5KKtHjO0QKcQ2aUlQZYjHczkmGw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css" integrity="sha512-DzC7h7+bDlpXPDQsX/0fShhf1dLxXlHuhPBkBo/5wJWRoTU6YL7moeiNoej6q3wh5ti78C57Tu1JwTNlcgHSjg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pos.css">
 </head>
@@ -25,10 +27,10 @@
     <div class="search pos-search"><input class="input" id="search" placeholder="Tìm món…  ( / )" autocomplete="off"></div>
     <div class="pos-top-actions">
       <span class="conn" id="conn">Đang kết nối…</span>
-      <button class="btn btn-ghost btn-sm" id="shiftBtn" title="Ca làm việc">🕘 <span id="shiftLabel">Ca</span></button>
-      <button class="btn btn-ghost btn-sm" id="onlineBtn" title="Đơn online">🛵 <span class="hide-sm">Đơn online</span> <span class="count-dot" id="onlineCount" hidden>0</span></button>
-      <button class="btn btn-ghost btn-sm" id="todayBtn" title="Đơn hôm nay">🧾 <span class="hide-sm">Hôm nay</span></button>
-      <button class="btn btn-ghost btn-sm" id="userBtn"><span class="avatar" id="userAvatar">?</span><span class="hide-sm" id="userName"></span> ▾</button>
+      <button class="btn btn-ghost btn-sm" id="shiftBtn" title="Ca làm việc"><i class="fa-solid fa-clock"></i> <span id="shiftLabel">Ca</span></button>
+      <button class="btn btn-ghost btn-sm" id="onlineBtn" title="Đơn online"><i class="fa-solid fa-motorcycle"></i> <span class="hide-sm">Đơn online</span> <span class="count-dot" id="onlineCount" hidden>0</span></button>
+      <button class="btn btn-ghost btn-sm" id="todayBtn" title="Đơn hôm nay"><i class="fa-solid fa-receipt"></i> <span class="hide-sm">Hôm nay</span></button>
+      <button class="btn btn-ghost btn-sm" id="userBtn"><span class="avatar" id="userAvatar">?</span><span class="hide-sm" id="userName"></span> <i class="fa-solid fa-chevron-down"></i></button>
     </div>
   </header>
 
@@ -46,9 +48,9 @@
       <div class="cart-lines" id="cartLines"></div>
       <div class="cart-summary" id="cartSummary"></div>
       <div class="cart-actions">
-        <button class="btn btn-outline" id="labelBtn" title="In tem (F1)">🏷 Tem<span class="kbd">F1</span></button>
-        <button class="btn btn-outline" id="draftBtn" title="In phiếu tạm tính (F2)">🖨 Tạm tính<span class="kbd">F2</span></button>
-        <button class="btn btn-outline" id="clearBtn" title="Xoá đơn (F4)">✕<span class="kbd">F4</span></button>
+        <button class="btn btn-outline" id="labelBtn" title="In tem (F1)"><i class="fa-solid fa-tag"></i> Tem<span class="kbd">F1</span></button>
+        <button class="btn btn-outline" id="draftBtn" title="In phiếu tạm tính (F2)"><i class="fa-solid fa-print"></i> Tạm tính<span class="kbd">F2</span></button>
+        <button class="btn btn-outline" id="clearBtn" title="Xoá đơn (F4)"><i class="fa-solid fa-trash-can"></i> Xoá<span class="kbd">F4</span></button>
         <button class="btn btn-primary btn-lg pay-btn" id="payBtn">Thanh toán<span class="kbd">F3</span></button>
       </div>
     </aside>

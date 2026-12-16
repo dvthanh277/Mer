@@ -20,11 +20,11 @@ export async function render(view, ctx) {
   view.innerHTML = `
     <div class="grid-halves">
       <div class="col gap-3">
-        <div class="card"><div class="section-title">💾 Sao lưu</div>
+        <div class="card"><div class="section-title"><i class='fa-solid fa-cloud-arrow-down'></i> Sao lưu</div>
           <p class="small muted mb-3">Tải toàn bộ dữ liệu (menu, đơn hàng, khách, ca, cài đặt) về máy dạng JSON. Nên sao lưu định kỳ mỗi tuần. Có thể khôi phục bằng Firebase Console → Realtime Database → Import JSON.</p>
-          <button class="btn btn-primary" id="backup">⬇ Tải bản sao lưu</button>
+          <button class="btn btn-primary" id="backup"><i class='fa-solid fa-download'></i> Tải bản sao lưu</button>
         </div>
-        <div class="card"><div class="section-title">📊 Hiện trạng</div>
+        <div class="card"><div class="section-title"><i class='fa-solid fa-chart-simple'></i> Hiện trạng</div>
           <div class="sum-row"><span>Danh mục</span><b>${c.categories.length}</b></div>
           <div class="sum-row"><span>Món</span><b>${c.products.length}</b></div>
           <div class="sum-row"><span>Topping</span><b>${c.toppings.length}</b></div>
@@ -32,18 +32,18 @@ export async function render(view, ctx) {
         </div>
       </div>
       <div class="col gap-3">
-        <div class="card"><div class="section-title">🔁 Chuyển dữ liệu từ phiên bản cũ</div>
+        <div class="card"><div class="section-title"><i class='fa-solid fa-rotate'></i> Chuyển dữ liệu từ phiên bản cũ</div>
           ${hasLegacy ? `
             <p class="small mb-3">Tìm thấy dữ liệu của web cũ: <b>${count(legacy.product)}</b> món, <b>${count(legacy.topping)}</b> topping, <b>${count(legacy.invoice)}</b> hoá đơn. Dữ liệu cũ được <b>giữ nguyên</b>, chỉ sao chép sang cấu trúc mới. Chạy lại nhiều lần không bị trùng đơn.</p>
             <div class="step-list">
-              <div><div><b>Tải bản sao lưu dữ liệu cũ</b><p class="small muted">Để phòng khi cần khôi phục.</p><button class="btn btn-outline btn-sm mt-1" id="bkLegacy">⬇ Tải dữ liệu cũ</button></div></div>
-              <div><div><b>Chuyển menu</b> (danh mục, món, topping, số đã bán)<p class="small muted">${c.products.length ? "⚠ Đã có món trong menu mới — các món cùng mã sẽ bị ghi đè." : "Menu mới đang trống."}</p><button class="btn btn-primary btn-sm mt-1" id="migCatalog">Chuyển menu</button></div></div>
+              <div><div><b>Tải bản sao lưu dữ liệu cũ</b><p class="small muted">Để phòng khi cần khôi phục.</p><button class="btn btn-outline btn-sm mt-1" id="bkLegacy"><i class='fa-solid fa-download'></i> Tải dữ liệu cũ</button></div></div>
+              <div><div><b>Chuyển menu</b> (danh mục, món, topping, số đã bán)<p class="small muted">${c.products.length ? "<i class='fa-solid fa-triangle-exclamation'></i> Đã có món trong menu mới — các món cùng mã sẽ bị ghi đè." : "Menu mới đang trống."}</p><button class="btn btn-primary btn-sm mt-1" id="migCatalog">Chuyển menu</button></div></div>
               <div><div><b>Chuyển hoá đơn</b> (${count(legacy.invoice)} hoá đơn → lịch sử đơn hàng & báo cáo)<p class="small muted">Hoá đơn cũ được ghi nhận là tiền mặt, tại quầy.</p><button class="btn btn-primary btn-sm mt-1" id="migOrders">Chuyển hoá đơn</button></div></div>
               <div><div><b>Xoá dữ liệu cũ</b> <span class="muted small">(tuỳ chọn, sau khi đã kiểm tra)</span><p class="small muted">Xoá vĩnh viễn các nhánh product, topping, invoice, sales.</p><button class="btn btn-ghost btn-sm text-danger mt-1" id="delLegacy">Xoá dữ liệu cũ</button></div></div>
             </div>`
           : `<p class="small muted mb-3">Không có dữ liệu cũ cần chuyển.</p>
              ${c.products.length ? "" : `<p class="small mb-3">Menu đang trống. Tạo nhanh menu mẫu của quán (trà sữa, trà trái cây, cà phê, bánh, topping) để bắt đầu, sau đó chỉnh lại giá và món.</p>
-             <button class="btn btn-primary" id="sample">✨ Tạo menu mẫu</button>`}`}
+             <button class="btn btn-primary" id="sample"><i class='fa-solid fa-wand-magic-sparkles'></i> Tạo menu mẫu</button>`}`}
         </div>
       </div>
     </div>`;

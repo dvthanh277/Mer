@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/fontawesome.min.css" integrity="sha512-v8QQ0YQ3H4K6Ic3PJkym91KoeNT5S3PnDKvqnwqFD1oiqIl653crGZplPdU5KKtHjO0QKcQ2aUlQZYjHczkmGw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/solid.min.css" integrity="sha512-DzC7h7+bDlpXPDQsX/0fShhf1dLxXlHuhPBkBo/5wJWRoTU6YL7moeiNoej6q3wh5ti78C57Tu1JwTNlcgHSjg==" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/pos.css">
   <link rel="stylesheet" href="css/admin.css">
@@ -19,30 +21,30 @@
   <aside class="side" id="side">
     <a class="side-brand" href="admin.html"><img src="assets/img/logo.webp" alt=""><span><b id="shopName">Tiệm Trà MER</b><small>Quản lý cửa hàng</small></span></a>
     <nav class="side-nav" id="nav">
-      <a href="#dashboard" data-page="dashboard"><i>📊</i>Tổng quan</a>
-      <a href="#orders" data-page="orders"><i>🧾</i>Đơn hàng</a>
-      <a href="#reports" data-page="reports"><i>📈</i>Báo cáo</a>
-      <a href="#shifts" data-page="shifts"><i>🕘</i>Ca làm việc</a>
+      <a href="#dashboard" data-page="dashboard"><i class="fa-solid fa-chart-pie"></i>Tổng quan</a>
+      <a href="#orders" data-page="orders"><i class="fa-solid fa-receipt"></i>Đơn hàng</a>
+      <a href="#reports" data-page="reports"><i class="fa-solid fa-chart-line"></i>Báo cáo</a>
+      <a href="#shifts" data-page="shifts"><i class="fa-solid fa-clock"></i>Ca làm việc</a>
       <div class="side-sep">Thực đơn</div>
-      <a href="#products" data-page="products"><i>🧋</i>Món</a>
-      <a href="#categories" data-page="categories"><i>🗂</i>Danh mục</a>
-      <a href="#toppings" data-page="toppings"><i>🫧</i>Topping</a>
-      <a href="#promotions" data-page="promotions"><i>🎁</i>Khuyến mãi</a>
+      <a href="#products" data-page="products"><i class="fa-solid fa-mug-hot"></i>Món</a>
+      <a href="#categories" data-page="categories"><i class="fa-solid fa-layer-group"></i>Danh mục</a>
+      <a href="#toppings" data-page="toppings"><i class="fa-solid fa-cookie-bite"></i>Topping</a>
+      <a href="#promotions" data-page="promotions"><i class="fa-solid fa-gift"></i>Khuyến mãi</a>
       <div class="side-sep">Cửa hàng</div>
-      <a href="#customers" data-page="customers"><i>👥</i>Khách hàng</a>
-      <a href="#staff" data-page="staff"><i>🧑‍🍳</i>Nhân viên</a>
-      <a href="#settings" data-page="settings"><i>⚙️</i>Cài đặt</a>
-      <a href="#data" data-page="data"><i>💾</i>Dữ liệu & sao lưu</a>
+      <a href="#customers" data-page="customers"><i class="fa-solid fa-users"></i>Khách hàng</a>
+      <a href="#staff" data-page="staff"><i class="fa-solid fa-user-tie"></i>Nhân viên</a>
+      <a href="#settings" data-page="settings"><i class="fa-solid fa-gear"></i>Cài đặt</a>
+      <a href="#data" data-page="data"><i class="fa-solid fa-database"></i>Dữ liệu & sao lưu</a>
     </nav>
     <div class="side-foot">
-      <a class="btn btn-primary btn-block" href="pos.html">🛒 Mở màn hình bán hàng</a>
-      <div class="row mt-2"><span class="avatar" id="userAvatar">?</span><span class="grow small ellipsis" id="userName"></span><button class="icon-btn" id="logoutBtn" title="Đăng xuất">↩</button></div>
+      <a class="btn btn-primary btn-block" href="pos.html"><i class="fa-solid fa-cash-register"></i> Mở màn hình bán hàng</a>
+      <div class="row mt-2"><span class="avatar" id="userAvatar">?</span><span class="grow small ellipsis" id="userName"></span><button class="icon-btn" id="logoutBtn" title="Đăng xuất"><i class="fa-solid fa-right-from-bracket"></i></button></div>
     </div>
   </aside>
   <div class="side-backdrop" id="sideBackdrop"></div>
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
       <h1 id="pageTitle">Tổng quan</h1>
       <span class="conn" id="conn"></span>
     </header>

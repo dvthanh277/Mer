@@ -49,9 +49,9 @@ function renderInfo() {
   const mapUrl = s.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}`;
   $("#mapBtn").href = mapUrl;
   const zalo = s.zalo ? (/^https?:/.test(s.zalo) ? s.zalo : `https://zalo.me/${String(s.zalo).replace(/\D/g, "")}`) : "";
-  $("#iContact").innerHTML = `<a class="btn btn-outline btn-sm" href="tel:${esc(tel)}">📞 ${esc(s.phone)}</a>
-    ${zalo ? `<a class="btn btn-outline btn-sm" href="${esc(zalo)}" target="_blank" rel="noopener">💬 Nhắn Zalo</a>` : ""}
-    ${s.facebook ? `<a class="btn btn-outline btn-sm" href="${esc(s.facebook)}" target="_blank" rel="noopener">👍 Facebook</a>` : ""}`;
+  $("#iContact").innerHTML = `<a class="btn btn-outline btn-sm" href="tel:${esc(tel)}"><i class='fa-solid fa-phone'></i> ${esc(s.phone)}</a>
+    ${zalo ? `<a class="btn btn-outline btn-sm" href="${esc(zalo)}" target="_blank" rel="noopener"><i class='fa-solid fa-comment-dots'></i> Nhắn Zalo</a>` : ""}
+    ${s.facebook ? `<a class="btn btn-outline btn-sm" href="${esc(s.facebook)}" target="_blank" rel="noopener"><i class='fa-brands fa-facebook'></i> Facebook</a>` : ""}`;
   $("#year").textContent = new Date().getFullYear();
   const notices = [];
   if (s.online.notice) notices.push(esc(s.online.notice));
@@ -61,7 +61,7 @@ function renderInfo() {
   $("#notice").innerHTML = notices.join("<br>");
   const promos = (catalog.promotions || []).filter((p) => checkPromo({ ...p, minSubtotal: 0 }, { subtotal: 0, channel: "online" }).ok || (p.days?.length || p.timeFrom));
   $("#promos").hidden = !promos.length;
-  $("#promos").innerHTML = promos.map((p) => `<div class="promo-card"><b>🎁 ${esc(p.name)}</b><span>${p.type === "percent" ? `Giảm ${p.value}%` : `Giảm ${money(p.value)}`}${p.minSubtotal ? ` cho đơn từ ${money(p.minSubtotal)}` : ""}${p.timeFrom ? ` · ${p.timeFrom}–${p.timeTo}` : ""}</span></div>`).join("");
+  $("#promos").innerHTML = promos.map((p) => `<div class="promo-card"><b><i class='fa-solid fa-gift'></i> ${esc(p.name)}</b><span>${p.type === "percent" ? `Giảm ${p.value}%` : `Giảm ${money(p.value)}`}${p.minSubtotal ? ` cho đơn từ ${money(p.minSubtotal)}` : ""}${p.timeFrom ? ` · ${p.timeFrom}–${p.timeTo}` : ""}</span></div>`).join("");
   const ld = { "@context": "https://schema.org", "@type": "CafeOrCoffeeShop", name: s.shopName, telephone: s.phone, servesCuisine: "Trà sữa",
     address: { "@type": "PostalAddress", streetAddress: s.address, addressCountry: "VN" },
     openingHours: `Mo-Su ${s.hours.open}-${s.hours.close}`, url: location.href.split("#")[0] };
@@ -78,23 +78,23 @@ function renderMenu() {
   const card = (p) => {
     const min = Math.min(...(p.sizes || []).map((s) => toNumber(s.price)));
     return `<button class="scard ${p.soldOut ? "out" : ""}" data-id="${esc(p.id)}" ${p.soldOut ? "disabled" : ""} aria-label="${esc(p.name)}">
-      ${p.soldOut ? `<span class="sc-tag">Tạm hết</span>` : best.has(p.id) ? `<span class="sc-tag">🔥 Bán chạy</span>` : p.featured ? `<span class="sc-tag">⭐ Nổi bật</span>` : ""}
+      ${p.soldOut ? `<span class="sc-tag">Tạm hết</span>` : best.has(p.id) ? `<span class="sc-tag"><i class='fa-solid fa-fire'></i> Bán chạy</span>` : p.featured ? `<span class="sc-tag"><i class='fa-solid fa-star'></i> Nổi bật</span>` : ""}
       ${inCart[p.id] ? `<span class="sc-qty">${inCart[p.id]}</span>` : ""}
       <img loading="lazy" src="${productImage(p, catalog.images)}" alt="${esc(p.name)}">
       <div class="sc-body"><div class="sc-name">${esc(p.name)}</div>${p.description ? `<div class="sc-desc">${esc(p.description)}</div>` : ""}
-        <div class="sc-foot"><span class="sc-price">${(p.sizes || []).length > 1 ? "từ " : ""}${money(min)}</span><span class="sc-add">+</span></div></div></button>`;
+        <div class="sc-foot"><span class="sc-price">${(p.sizes || []).length > 1 ? "từ " : ""}${money(min)}</span><span class="sc-add"><i class='fa-solid fa-plus'></i></span></div></div></button>`;
   };
   let list = visible();
   if (searchText) {
     const q = normalize(searchText);
     list = list.filter((p) => normalize(p.name + " " + (p.description || "")).includes(q));
     $("#menuList").innerHTML = list.length ? `<div class="cat-block"><h2>Kết quả cho “${esc(searchText)}”</h2><div class="shop-grid">${list.map(card).join("")}</div></div>`
-      : `<div class="empty"><div class="em-ic">🔍</div>Không tìm thấy món phù hợp</div>`;
+      : `<div class="empty"><div class="em-ic"><i class='fa-solid fa-magnifying-glass'></i></div>Không tìm thấy món phù hợp</div>`;
   } else {
     $("#menuList").innerHTML = cats.map((c) => {
       const items = list.filter((p) => p.categoryId === c.id);
       return items.length ? `<div class="cat-block" id="cat-${esc(c.id)}"><h2>${esc(c.name)}</h2><div class="shop-grid">${items.map(card).join("")}</div></div>` : "";
-    }).join("") || `<div class="empty"><div class="em-ic">🧋</div>Menu đang được cập nhật</div>`;
+    }).join("") || `<div class="empty"><div class="em-ic"><i class='fa-solid fa-mug-hot'></i></div>Menu đang được cập nhật</div>`;
   }
   $("#cats").innerHTML = cats.filter((c) => list.some((p) => p.categoryId === c.id)).map((c) => `<a class="chip" href="#cat-${esc(c.id)}" data-cat="${esc(c.id)}">${esc(c.name)}</a>`).join("");
   $("#cats").hidden = !!searchText;
@@ -144,8 +144,8 @@ function addProduct(p) {
 let cartModal = null;
 function openCart() {
   const s = catalog.settings;
-  const types = [s.online.pickup && ["pickup", "🏃 Tự đến lấy"], s.online.delivery && ["delivery", "🛵 Giao tận nơi"]].filter(Boolean);
-  const pays = [s.online.cash && ["cash", "💵 Tiền mặt khi nhận"], s.online.transfer && s.bank?.accountNo && ["transfer", "🏦 Chuyển khoản"]].filter(Boolean);
+  const types = [s.online.pickup && ["pickup", "<i class='fa-solid fa-person-walking'></i> Tự đến lấy"], s.online.delivery && ["delivery", "<i class='fa-solid fa-motorcycle'></i> Giao tận nơi"]].filter(Boolean);
+  const pays = [s.online.cash && ["cash", "<i class='fa-solid fa-money-bill-wave'></i> Tiền mặt khi nhận"], s.online.transfer && s.bank?.accountNo && ["transfer", "<i class='fa-solid fa-building-columns'></i> Chuyển khoản"]].filter(Boolean);
   if (!types.some(([k]) => k === checkout.type)) checkout.type = types[0]?.[0] || "pickup";
   if (!pays.some(([k]) => k === checkout.pay)) checkout.pay = pays[0]?.[0] || "cash";
   cartModal = openModal(`<div id="ckBody"></div>`, {
@@ -164,7 +164,7 @@ function drawCart(types, pays) {
   const body = cartModal.el.querySelector("#ckBody");
   const st = openState(s);
   if (!cart.length) {
-    body.innerHTML = `<div class="empty"><div class="em-ic">🛒</div>Giỏ hàng trống<br><button class="btn btn-primary mt-3" id="goMenu">Xem menu</button></div>`;
+    body.innerHTML = `<div class="empty"><div class="em-ic"><i class='fa-solid fa-cart-shopping'></i></div>Giỏ hàng trống<br><button class="btn btn-primary mt-3" id="goMenu">Xem menu</button></div>`;
     body.querySelector("#goMenu").onclick = () => { cartModal.close(); location.hash = "#menu"; };
     cartModal.el.querySelector(".modal-foot").hidden = true;
     return;
@@ -175,9 +175,9 @@ function drawCart(types, pays) {
     <div>${cart.map((l, i) => {
       const opt = lineOptions(l);
       return `<div class="cline"><div><div class="cl-name">${esc(l.name)}</div>${opt ? `<div class="cl-opt">${esc(opt)}</div>` : ""}
-        ${l.toppings.length ? `<div class="cl-tp">+ ${l.toppings.map((x) => esc(x.name) + (x.qty > 1 ? " x" + x.qty : "")).join(", ")}</div>` : ""}${l.note ? `<div class="cl-opt">📝 ${esc(l.note)}</div>` : ""}</div>
+        ${l.toppings.length ? `<div class="cl-tp">+ ${l.toppings.map((x) => esc(x.name) + (x.qty > 1 ? " x" + x.qty : "")).join(", ")}</div>` : ""}${l.note ? `<div class="cl-opt"><i class='fa-solid fa-note-sticky'></i> ${esc(l.note)}</div>` : ""}</div>
         <div class="cl-price">${money(lineTotal(l))}<div class="cl-unit">${num(unitPrice(l))}/ly</div></div>
-        <div class="cl-ctrl"><div class="stepper"><button data-dec="${i}" aria-label="Bớt">−</button><span>${l.qty}</span><button data-inc="${i}" aria-label="Thêm">+</button></div><button class="icon-btn" data-del="${i}" aria-label="Xoá">🗑</button></div></div>`;
+        <div class="cl-ctrl"><div class="stepper"><button data-dec="${i}" aria-label="Bớt"><i class='fa-solid fa-minus'></i></button><span>${l.qty}</span><button data-inc="${i}" aria-label="Thêm"><i class='fa-solid fa-plus'></i></button></div><button class="icon-btn" data-del="${i}" aria-label="Xoá"><i class='fa-solid fa-trash-can'></i></button></div></div>`;
     }).join("")}</div>
 
     <div class="ck-section"><h4>Mã giảm giá</h4>
@@ -203,10 +203,10 @@ function drawCart(types, pays) {
 
     <div class="ck-section card-lite">
       <div class="sum-row"><span>Tạm tính (${t.itemCount} món)</span><span>${money(t.subtotal)}</span></div>
-      ${t.promoDiscount ? `<div class="sum-row text-ok"><span>🎁 ${esc(t.promo.name)}</span><span>−${money(t.promoDiscount)}</span></div>` : ""}
+      ${t.promoDiscount ? `<div class="sum-row text-ok"><span><i class='fa-solid fa-gift'></i> ${esc(t.promo.name)}</span><span>−${money(t.promoDiscount)}</span></div>` : ""}
       ${t.shippingFee ? `<div class="sum-row"><span>Phí giao hàng</span><span>${money(t.shippingFee)}</span></div>` : ""}
       <div class="sum-row total"><span>Tổng cộng</span><span>${money(t.total)}</span></div>
-      ${s.loyalty.enabled ? `<p class="muted xs mt-1">⭐ Tích điểm theo số điện thoại: mỗi ${money(s.loyalty.earnPer)} được 1 điểm, dùng điểm khi mua tại quán.</p>` : ""}
+      ${s.loyalty.enabled ? `<p class="muted xs mt-1"><i class='fa-solid fa-star'></i> Tích điểm theo số điện thoại: mỗi ${money(s.loyalty.earnPer)} được 1 điểm, dùng điểm khi mua tại quán.</p>` : ""}
     </div>`;
   cartModal.el.querySelector("#ckTotal").textContent = money(t.total);
   const place = cartModal.el.querySelector("#placeBtn");
@@ -308,7 +308,7 @@ const MSG = {
   pending: "Đơn đã gửi — đang chờ quán xác nhận",
   confirmed: "Quán đã nhận đơn và đang pha chế",
   ready: { pickup: "Món đã xong — mời bạn đến lấy!", delivery: "Món đang trên đường giao tới bạn" },
-  completed: "Hoàn tất. Cảm ơn bạn! ♥",
+  completed: "Hoàn tất. Cảm ơn bạn!",
   cancelled: "Đơn đã bị huỷ",
 };
 function track(id) {
@@ -332,7 +332,7 @@ function track(id) {
       ${st.status !== "cancelled" ? `<div class="steps">${steps.map(([k, v], i) => `<div class="st ${i < idx || st.status === "completed" ? "done" : i === idx ? "now" : ""}">${v}</div>`).join("")}</div>` : ""}
       <div class="card-lite mt-3 small"><div>${esc(local.items || "")}</div><div class="sum-row mt-1"><span>Đặt lúc ${fmtTime(st.createdAt)}</span><b>${money(st.total)}</b></div></div>
       ${qr ? `<div class="track-qr"><p class="b mb-2">Quét mã để chuyển khoản ${money(st.total)}</p><img src="${qr}" alt="Mã QR chuyển khoản"><p class="muted xs mt-1">${esc(s.bank.accountName || "")} · ${esc(s.bank.accountNo)}<br>Nội dung: ${esc(transferNote({ number: st.number }, s))}</p></div>` : ""}
-      <a class="btn btn-outline btn-block mt-3" href="tel:${esc(String(s.phone).replace(/[^\d+]/g, ""))}">📞 Gọi quán ${esc(s.phone)}</a>`;
+      <a class="btn btn-outline btn-block mt-3" href="tel:${esc(String(s.phone).replace(/[^\d+]/g, ""))}"><i class='fa-solid fa-phone'></i> Gọi quán ${esc(s.phone)}</a>`;
     const mo = myOrders.find((o) => o.id === id);
     if (mo && mo.status !== st.status) {
       if (mo.status && st.status === "ready") toast(typeof MSG.ready === "object" ? MSG.ready[st.type] || MSG.ready.pickup : "", "success", 6000);

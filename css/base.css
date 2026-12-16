@@ -217,3 +217,26 @@ textarea.input { height: auto; min-height: 72px; padding: 10px 12px; resize: ver
 .kpi-s .v { font-weight: 800; font-size: 18px; }
 .kpi-s .l { font-size: 12px; color: var(--muted); }
 code { background: rgba(0, 0, 0, .06); padding: 1px 5px; border-radius: 4px; font-size: .92em; }
+
+/* ---------- Icon (Font Awesome) ---------- */
+.fa-solid, .fa-brands { line-height: 1; }
+.btn .fa-solid, .btn .fa-brands, .chip .fa-solid { font-size: .95em; }
+.icon-btn .fa-solid { font-size: 15px; }
+.section-title { display: flex; align-items: center; gap: 10px; }
+.section-title > .fa-solid { width: 30px; height: 30px; border-radius: 9px; display: inline-grid; place-items: center; background: var(--brand-50); color: var(--brand-600); font-size: 14px; flex: none; }
+.empty .em-ic { width: 64px; height: 64px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-50); color: var(--brand); font-size: 26px; opacity: 1; }
+.toast-ic .fa-solid { font-size: 11px; }
+.warn-box .fa-solid { margin-right: 4px; }
+.badge .fa-solid { font-size: 10px; }
+
+/* Thao tác chạm: nút đủ lớn trên màn hình cảm ứng */
+@media (pointer: coarse) {
+  .icon-btn { width: 40px; height: 40px; }
+  .stepper button { width: 36px; height: 36px; }
+}
+@media (hover: none) {
+  .btn:hover, .chip:hover, .icon-btn:hover { transition: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

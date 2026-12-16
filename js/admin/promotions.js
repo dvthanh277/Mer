@@ -41,8 +41,8 @@ export async function render(view, ctx) {
         <td class="small">${[p.channels?.pos !== false && "Quầy", p.channels?.online !== false && "Online"].filter(Boolean).join(" + ")}</td>
         <td>${p.active === false ? "" : now.ok ? `<span class="badge badge-ok">Đang chạy</span>` : `<span class="badge badge-muted">${esc(now.reason)}</span>`}</td>
         <td><label class="switch"><input type="checkbox" data-active ${p.active !== false ? "checked" : ""}></label></td>
-        <td class="actions"><button class="btn btn-sm btn-soft" data-edit>Sửa</button> <button class="icon-btn" data-del>🗑</button></td></tr>`;
-    }).join("") : `<tr><td colspan="7"><div class="empty"><div class="em-ic">🎁</div>Chưa có khuyến mãi.<br><span class="small">VD: “Giờ vàng 14h–16h giảm 10%”, mã “MER20” giảm 20k cho đơn từ 100k.</span></div></td></tr>`;
+        <td class="actions"><button class="btn btn-sm btn-soft" data-edit>Sửa</button> <button class="icon-btn" data-del><i class='fa-solid fa-trash-can'></i></button></td></tr>`;
+    }).join("") : `<tr><td colspan="7"><div class="empty"><div class="em-ic"><i class='fa-solid fa-gift'></i></div>Chưa có khuyến mãi.<br><span class="small">VD: “Giờ vàng 14h–16h giảm 10%”, mã “MER20” giảm 20k cho đơn từ 100k.</span></div></td></tr>`;
   };
   draw();
   ctx.onCatalog(draw);

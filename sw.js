@@ -1,7 +1,7 @@
 // Service worker — cho phép cài như ứng dụng và mở được khi mạng chập chờn.
 // Trang & mã nguồn: ưu tiên mạng (luôn lấy bản mới), dự phòng bằng bản lưu.
 // Ảnh, font, Firebase SDK: ưu tiên bản lưu.
-const VERSION = "mer-v1";
+const VERSION = "mer-v2";
 const SHELL = [
   "./", "index.html", "pos.html", "admin.html", "login.html",
   "css/base.css", "css/pos.css", "css/admin.css", "css/shop.css", "css/print.css",
@@ -42,7 +42,7 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   // Không can thiệp dữ liệu Firebase (realtime) và đăng nhập
   if (/firebaseio\.com|firebasedatabase\.app|googleapis\.com\/identitytoolkit|securetoken|127\.0\.0\.1:9(000|099)/.test(url.href)) return;
-  if (url.hostname === "www.gstatic.com" || url.hostname.endsWith("fonts.gstatic.com") || url.hostname === "fonts.googleapis.com") {
+  if (url.hostname === "www.gstatic.com" || url.hostname === "cdnjs.cloudflare.com" || url.hostname.endsWith("fonts.gstatic.com") || url.hostname === "fonts.googleapis.com") {
     e.respondWith(cacheFirst(req));
     return;
   }

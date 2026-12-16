@@ -21,7 +21,7 @@ export async function render(view, ctx) {
   view.innerHTML = `
   <form id="f" class="settings-grid" autocomplete="off">
     <div class="col gap-3">
-      <div class="card"><div class="section-title">🏪 Thông tin quán</div>
+      <div class="card"><div class="section-title"><i class='fa-solid fa-store'></i> Thông tin quán</div>
         <label class="field"><span>Tên quán</span><input class="input" name="shopName" value="${esc(s.shopName)}"></label>
         <label class="field"><span>Khẩu hiệu</span><input class="input" name="slogan" value="${esc(s.slogan)}"></label>
         <label class="field"><span>Địa chỉ</span><input class="input" name="address" value="${esc(s.address)}"></label>
@@ -38,7 +38,7 @@ export async function render(view, ctx) {
         </div>
       </div>
 
-      <div class="card"><div class="section-title">🏦 Tài khoản nhận chuyển khoản (VietQR)</div>
+      <div class="card"><div class="section-title"><i class='fa-solid fa-building-columns'></i> Tài khoản nhận chuyển khoản (VietQR)</div>
         <label class="field"><span>Ngân hàng</span><select class="input" id="bankSel">
           <option value="">— Chọn ngân hàng —</option>${BANKS.map(([b, n]) => `<option value="${b}" ${b === s.bank.bin ? "selected" : ""}>${n}</option>`).join("")}
           <option value="other" ${s.bank.bin && !known ? "selected" : ""}>Khác (nhập mã BIN)</option></select></label>
@@ -50,7 +50,7 @@ export async function render(view, ctx) {
         <div class="row gap-3"><img id="qrPrev" style="width:120px;border-radius:10px;border:1px solid var(--line)" hidden><p class="muted small grow">Mã QR có sẵn số tiền & nội dung, khách quét bằng mọi app ngân hàng. Kiểm tra kỹ số tài khoản bằng cách quét thử.</p></div>
       </div>
 
-      <div class="card"><div class="section-title">🧋 Tuỳ chọn đồ uống</div>
+      <div class="card"><div class="section-title"><i class='fa-solid fa-mug-hot'></i> Tuỳ chọn đồ uống</div>
         <div class="field"><span>Mức đường</span><div class="tag-input" data-tags="sugarLevels"></div></div>
         <div class="field"><span>Mức đá</span><div class="tag-input" data-tags="iceLevels"></div></div>
         <p class="muted xs">Gõ rồi Enter để thêm. Lựa chọn trống = mặc định của quán (không in lên tem).</p>
@@ -58,7 +58,7 @@ export async function render(view, ctx) {
     </div>
 
     <div class="col gap-3">
-      <div class="card"><div class="section-title">🛵 Đặt món online</div>
+      <div class="card"><div class="section-title"><i class='fa-solid fa-motorcycle'></i> Đặt món online</div>
         <label class="switch mb-3"><input type="checkbox" name="online.enabled" ${s.online.enabled ? "checked" : ""}> Nhận đơn online trên trang khách</label>
         <div class="row gap-3 wrap mb-3">
           <label class="check"><input type="checkbox" name="online.pickup" ${s.online.pickup ? "checked" : ""}> Khách tự đến lấy</label>
@@ -75,7 +75,7 @@ export async function render(view, ctx) {
         <label class="field"><span>Thông báo trên trang khách <span class="hint">(VD: tạm nghỉ Tết, khuyến mãi…)</span></span><textarea class="input" name="online.notice" rows="2">${esc(s.online.notice)}</textarea></label>
       </div>
 
-      <div class="card"><div class="section-title">⭐ Tích điểm khách hàng</div>
+      <div class="card"><div class="section-title"><i class='fa-solid fa-star'></i> Tích điểm khách hàng</div>
         <label class="switch mb-3"><input type="checkbox" name="loyalty.enabled" ${s.loyalty.enabled ? "checked" : ""}> Bật tích điểm theo số điện thoại</label>
         <div class="grid-2">
           <label class="field"><span>Mỗi … được 1 điểm</span><input class="input money" name="loyalty.earnPer" value="${num(s.loyalty.earnPer)}"></label>
@@ -84,7 +84,7 @@ export async function render(view, ctx) {
         <p class="muted xs" id="loyEx"></p>
       </div>
 
-      <div class="card"><div class="section-title">🖨 In bill & tem</div>
+      <div class="card"><div class="section-title"><i class='fa-solid fa-print'></i> In bill & tem</div>
         <label class="field"><span>Tiêu đề bill</span><input class="input" name="billTitle" value="${esc(s.billTitle)}"></label>
         <label class="field"><span>Lời cảm ơn cuối bill</span><input class="input" name="billFooter" value="${esc(s.billFooter)}"></label>
         <label class="field"><span>Tên quán trên tem ly</span><input class="input" name="labelShopName" value="${esc(s.labelShopName)}"></label>
@@ -93,18 +93,18 @@ export async function render(view, ctx) {
           <label class="field"><span>Bố cục tem</span><select class="input" name="print.labelLayout"><option value="2col" ${s.print.labelLayout !== "1col" ? "selected" : ""}>2 tem / hàng (như cũ)</option><option value="1col" ${s.print.labelLayout === "1col" ? "selected" : ""}>1 tem / hàng</option></select></label>
         </div>
         <label class="check"><input type="checkbox" name="print.qrOnBill" ${s.print.qrOnBill !== false ? "checked" : ""}> In mã QR chuyển khoản trên phiếu tạm tính / đơn chưa thanh toán</label>
-        <div class="mt-3"><button type="button" class="btn btn-outline btn-sm" id="testPrint">🖨 In thử bill</button></div>
+        <div class="mt-3"><button type="button" class="btn btn-outline btn-sm" id="testPrint"><i class='fa-solid fa-print'></i> In thử bill</button></div>
       </div>
     </div>
   </form>
   <div style="position:sticky;bottom:0;padding:14px 0;background:linear-gradient(transparent,var(--bg) 30%);display:flex;justify-content:flex-end">
-    <button class="btn btn-primary btn-lg" id="save">💾 Lưu cài đặt</button></div>`;
+    <button class="btn btn-primary btn-lg" id="save"><i class='fa-solid fa-floppy-disk'></i> Lưu cài đặt</button></div>`;
   const f = view.querySelector("#f");
   const tags = { sugarLevels: [...s.sugarLevels], iceLevels: [...s.iceLevels] };
 
   const drawTags = () => $$("[data-tags]", view).forEach((box) => {
     const k = box.dataset.tags;
-    box.innerHTML = tags[k].map((t, i) => `<span class="tag">${esc(t)}<button type="button" data-rm="${i}">✕</button></span>`).join("") + `<input placeholder="Thêm…">`;
+    box.innerHTML = tags[k].map((t, i) => `<span class="tag">${esc(t)}<button type="button" data-rm="${i}"><i class='fa-solid fa-xmark'></i></button></span>`).join("") + `<input placeholder="Thêm…">`;
     box.querySelector("input").onkeydown = (e) => {
       if (e.key === "Enter" || e.key === ",") {
         e.preventDefault();

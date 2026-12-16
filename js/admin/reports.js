@@ -26,7 +26,7 @@ export async function render(view, ctx) {
       </div>
       <input class="input" type="date" id="from"><span class="muted">→</span><input class="input" type="date" id="to">
       <span class="grow"></span>
-      <button class="btn btn-outline" id="exp">⬇ Xuất Excel</button>
+      <button class="btn btn-outline" id="exp"><i class='fa-solid fa-download'></i> Xuất Excel</button>
     </div>
     <div id="body"></div>`;
   const $ = (s) => view.querySelector(s);
@@ -54,7 +54,7 @@ export async function render(view, ctx) {
           <div class="card"><div class="card-head"><h3>${multiDay ? "Doanh thu theo ngày" : "Doanh thu theo giờ"}</h3></div><div id="cMain"></div></div>
           <div class="card"><div class="card-head"><h3>Khung giờ bán chạy</h3><span class="muted small">Tổng số đơn theo giờ</span></div><div id="cHour"></div></div>
           ${multiDay ? `<div class="card"><div class="card-head"><h3>Theo thứ trong tuần</h3><span class="muted small">Doanh thu trung bình</span></div><div id="cWeek"></div></div>` : ""}
-          <div class="card"><div class="card-head"><h3>Xếp hạng món</h3><button class="btn btn-sm btn-outline" id="expTop">⬇ Xuất</button></div>
+          <div class="card"><div class="card-head"><h3>Xếp hạng món</h3><button class="btn btn-sm btn-outline" id="expTop"><i class='fa-solid fa-download'></i> Xuất</button></div>
             <div class="table-wrap"><table class="table"><thead><tr><th>#</th><th>Món</th><th class="r">Số lượng</th><th class="r">Doanh thu</th><th class="r">Tỷ trọng</th></tr></thead><tbody id="topRows"></tbody></table></div></div>
         </div>
         <div class="col gap-3">
