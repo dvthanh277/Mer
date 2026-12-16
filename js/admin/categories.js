@@ -1,3 +1,4 @@
+import { reorderCell } from "./reorder.js";
 import { esc, openModal, confirmDialog, toast, busy, clean } from "../utils.js";
 import { db, ref, update, push } from "../firebase.js";
 
@@ -5,16 +6,16 @@ export const title = "Danh mục";
 
 export async function render(view, ctx) {
   view.innerHTML = `
-    <div class="toolbar"><p class="muted small grow">Danh mục giúp nhóm món trên màn hình bán hàng và trang khách. Kéo thứ tự bằng nút mũi tên.</p>
+    <div class="toolbar"><p class="muted small grow">Danh mục giúp nhóm món trên màn hình bán hàng và trang khách. Đổi thứ tự bằng nút lên/xuống ở cột đầu.</p>
       <button class="btn btn-primary" id="add">＋ Thêm danh mục</button></div>
     <div class="card"><div class="table-wrap"><table class="table">
-      <thead><tr><th style="width:80px">Thứ tự</th><th>Tên</th><th>Loại</th><th>In tem ly</th><th class="r">Số món</th><th>Hiển thị</th><th></th></tr></thead>
+      <thead><tr><th style="width:84px">Thứ tự</th><th>Tên</th><th>Loại</th><th>In tem ly</th><th class="r">Số món</th><th>Hiển thị</th><th></th></tr></thead>
       <tbody id="rows"></tbody></table></div></div>`;
   const draw = () => {
     const c = ctx.catalog;
-    view.querySelector("#rows").innerHTML = c.categories.length ? c.categories.map((x) => `
+    view.querySelector("#rows").innerHTML = c.categories.length ? c.categories.map((x, i) => `
       <tr data-id="${esc(x.id)}" class="${x.active === false ? "inactive" : ""}">
-        <td><button class="icon-btn" data-up title="LÃªn"><i class='fa-solid fa-chevron-up'></i></button><button class="icon-btn" data-down title="Xuá»ng"><i class='fa-solid fa-chevron-down'></i></button></td>
+        <td>${reorderCell(i, c.categories.length)}</td>
         <td class="b">${esc(x.name)}</td>
         <td>${(x.kind || "drink") === "drink" ? `<span class="badge">Đồ uống</span>` : `<span class="badge badge-warn">Đồ ăn</span>`}</td>
         <td>${x.printLabel === false ? "Không" : "Có"}</td>

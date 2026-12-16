@@ -1,3 +1,4 @@
+import { reorderCell } from "./reorder.js";
 import { esc, money, num, normalize, openModal, confirmDialog, toast, busy, toNumber, productImage, resizeImage, clean, debounce } from "../utils.js";
 import { db, ref, set, update, push, remove } from "../firebase.js";
 import { MENU_IMAGES } from "./menu-images.js";
@@ -15,7 +16,7 @@ export async function render(view, ctx) {
       <button class="btn btn-primary" id="add">＋ Thêm món</button>
     </div>
     <div class="card"><div class="table-wrap"><table class="table">
-      <thead><tr><th style="width:60px">Thứ tự</th><th>Món</th><th>Danh mục</th><th>Giá</th><th class="r hide-md">Đã bán</th><th>Đang bán</th><th>Hết hàng</th><th></th></tr></thead>
+      <thead><tr><th style="width:84px">Thứ tự</th><th>Món</th><th>Danh mục</th><th>Giá</th><th class="r hide-md">Đã bán</th><th>Đang bán</th><th>Hết hàng</th><th></th></tr></thead>
       <tbody id="rows"></tbody></table></div></div>`;
   const $ = (s) => view.querySelector(s);
 
@@ -27,7 +28,7 @@ export async function render(view, ctx) {
       (!st || (st === "on" && p.active !== false && !p.soldOut) || (st === "out" && p.soldOut) || (st === "off" && p.active === false)));
     $("#rows").innerHTML = list.length ? list.map((p) => `
       <tr class="${p.active === false ? "inactive" : ""}" data-id="${esc(p.id)}">
-        <td><div class="row" style="gap:2px"><button class="icon-btn" data-up title="Lên"><i class='fa-solid fa-chevron-up'></i></button><button class="icon-btn" data-down title="Xuống"><i class='fa-solid fa-chevron-down'></i></button></div></td>
+        <td>${(() => { const same = c.products.filter((x) => x.categoryId === p.categoryId); return reorderCell(same.indexOf(p), same.length); })()}</td>
         <td><div class="prod-cell"><img class="thumb" src="${productImage(p, c.images)}" alt=""><div><div class="b">${esc(p.name)}</div>${p.description ? `<div class="muted xs ellipsis" style="max-width:260px">${esc(p.description)}</div>` : ""}</div></div></td>
         <td class="small">${esc(c.categories.find((x) => x.id === p.categoryId)?.name || "—")}</td>
         <td class="small nowrap">${(p.sizes || []).map((s) => `${s.name ? `<span class="muted">${esc(s.name)}</span> ` : ""}${num(s.price)}`).join("<br>")}</td>

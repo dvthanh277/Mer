@@ -1,3 +1,4 @@
+import { reorderCell } from "./reorder.js";
 import { esc, num, money, openModal, confirmDialog, toast, busy, clean, toNumber } from "../utils.js";
 import { db, ref, update, push } from "../firebase.js";
 
@@ -8,13 +9,13 @@ export async function render(view, ctx) {
     <div class="toolbar"><p class="muted small grow">Topping hiện khi chọn món thuộc danh mục đồ uống. Có thể giới hạn topping chỉ dùng cho một số size (VD: “Up size” chỉ cho size M).</p>
       <button class="btn btn-primary" id="add">＋ Thêm topping</button></div>
     <div class="card"><div class="table-wrap"><table class="table">
-      <thead><tr><th style="width:80px">Thứ tự</th><th>Tên</th><th class="r">Giá</th><th class="r">Giá vốn</th><th>Chỉ cho size</th><th>Đang bán</th><th>Hết</th><th></th></tr></thead>
+      <thead><tr><th style="width:84px">Thứ tự</th><th>Tên</th><th class="r">Giá</th><th class="r">Giá vốn</th><th>Chỉ cho size</th><th>Đang bán</th><th>Hết</th><th></th></tr></thead>
       <tbody id="rows"></tbody></table></div></div>`;
   const draw = () => {
     const list = ctx.catalog.toppings;
-    view.querySelector("#rows").innerHTML = list.length ? list.map((t) => `
+    view.querySelector("#rows").innerHTML = list.length ? list.map((t, i) => `
       <tr data-id="${esc(t.id)}" class="${t.active === false ? "inactive" : ""}">
-        <td><button class="icon-btn" data-up title="LÃªn"><i class='fa-solid fa-chevron-up'></i></button><button class="icon-btn" data-down title="Xuá»ng"><i class='fa-solid fa-chevron-down'></i></button></td>
+        <td>${reorderCell(i, list.length)}</td>
         <td class="b">${esc(t.name)}</td><td class="r">${money(t.price)}</td><td class="r muted">${t.cost ? money(t.cost) : "—"}</td>
         <td>${(t.onlySizes || []).map((s) => `<span class="badge">${esc(s)}</span>`).join(" ") || '<span class="muted small">Mọi size</span>'}</td>
         <td><label class="switch"><input type="checkbox" data-t="active" ${t.active !== false ? "checked" : ""}></label></td>

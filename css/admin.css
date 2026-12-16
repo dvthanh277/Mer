@@ -133,3 +133,16 @@
   .toolbar input[type="date"].input { flex: 1 1 130px; min-width: 130px; }
   .toolbar > .grow { display: none; }
 }
+
+/* Cột thứ tự: số + nút lên/xuống xếp dọc */
+.reorder { display: inline-flex; align-items: center; gap: 8px; }
+.reorder .ro-num { min-width: 26px; height: 26px; padding: 0 6px; border-radius: 8px; background: #f4ebe2; color: var(--muted); font-size: 12px; font-weight: 700; display: inline-grid; place-items: center; font-variant-numeric: tabular-nums; }
+.reorder .ro-btns { display: inline-flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.reorder .ro-btns button { width: 26px; height: 15px; border: 0; padding: 0; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; font-size: 12px; line-height: 1; transition: background .12s, color .12s; }
+.reorder .ro-btns button + button { border-top: 1px solid var(--line); }
+.reorder .ro-btns button:hover:not(:disabled) { background: var(--brand-50); color: var(--brand-600); }
+.reorder .ro-btns button:disabled { color: #e2d6cb; cursor: default; }
+.table tbody tr:hover .reorder .ro-num { background: var(--brand-50); color: var(--brand-600); }
+@media (pointer: coarse) {
+  .reorder .ro-btns button { width: 32px; height: 20px; font-size: 14px; }
+}
