@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3a2418">
+  <meta name="robots" content="noindex">
+  <title>Bán hàng · Tiệm Trà MER</title>
+  <link rel="manifest" href="pos.webmanifest">
+  <link rel="icon" href="assets/img/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pos.css">
+</head>
+<body class="pos-body">
+  <header class="pos-top">
+    <a class="pos-brand" href="pos.html" title="Tải lại">
+      <img src="assets/img/logo.webp" alt="">
+      <span id="shopName">Tiệm Trà MER</span>
+    </a>
+    <div class="search pos-search"><input class="input" id="search" placeholder="Tìm món…  ( / )" autocomplete="off"></div>
+    <div class="pos-top-actions">
+      <span class="conn" id="conn">Đang kết nối…</span>
+      <button class="btn btn-ghost btn-sm" id="shiftBtn" title="Ca làm việc">🕘 <span id="shiftLabel">Ca</span></button>
+      <button class="btn btn-ghost btn-sm" id="onlineBtn" title="Đơn online">🛵 <span class="hide-sm">Đơn online</span> <span class="count-dot" id="onlineCount" hidden>0</span></button>
+      <button class="btn btn-ghost btn-sm" id="todayBtn" title="Đơn hôm nay">🧾 <span class="hide-sm">Hôm nay</span></button>
+      <button class="btn btn-ghost btn-sm" id="userBtn"><span class="avatar" id="userAvatar">?</span><span class="hide-sm" id="userName"></span> ▾</button>
+    </div>
+  </header>
+
+  <main class="pos">
+    <section class="menu-pane">
+      <nav class="cats" id="cats" aria-label="Danh mục"></nav>
+      <div class="products" id="products">
+        <div class="skeleton" style="height:180px"></div><div class="skeleton" style="height:180px"></div><div class="skeleton" style="height:180px"></div>
+      </div>
+    </section>
+
+    <aside class="cart-pane" id="cartPane">
+      <div class="cart-tabs" id="cartTabs"></div>
+      <div class="cart-customer" id="cartCustomer"></div>
+      <div class="cart-lines" id="cartLines"></div>
+      <div class="cart-summary" id="cartSummary"></div>
+      <div class="cart-actions">
+        <button class="btn btn-outline" id="labelBtn" title="In tem (F1)">🏷 Tem<span class="kbd">F1</span></button>
+        <button class="btn btn-outline" id="draftBtn" title="In phiếu tạm tính (F2)">🖨 Tạm tính<span class="kbd">F2</span></button>
+        <button class="btn btn-outline" id="clearBtn" title="Xoá đơn (F4)">✕<span class="kbd">F4</span></button>
+        <button class="btn btn-primary btn-lg pay-btn" id="payBtn">Thanh toán<span class="kbd">F3</span></button>
+      </div>
+    </aside>
+  </main>
+
+  <button class="cart-fab" id="cartFab" hidden>
+    <span class="fab-count" id="fabCount">0</span>
+    <span class="grow">Xem đơn</span>
+    <b id="fabTotal">0đ</b>
+  </button>
+
+  <script type="module" src="js/pos.js"></script>
+</body>
+</html>

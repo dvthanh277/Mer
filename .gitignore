@@ -9,3 +9,9 @@ Thumbs.db
 *.app
 *.exe
 *.war
+
+# macOS resource forks
+._*
+# Firebase
+.firebase/
+*-debug.log
