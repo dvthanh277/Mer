@@ -1,0 +1,43 @@
+/* In bill (máy in nhiệt 80mm / 58mm) và tem dán ly */
+@page { margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---------- Bill ---------- */
+#printBill { width: 100%; overflow: hidden; font-size: 13px; line-height: 1.35; padding: 0 2px; }
+#printBill .logo-bill { width: 52%; margin: 4px auto 6px; }
+#printBill .logo-bill img { width: 100%; display: block; }
+#printBill .c { text-align: center; }
+#printBill .b { font-weight: bold; }
+#printBill .phone { font-weight: bold; font-style: italic; font-size: 14px; border-bottom: 1px dashed; width: 70%; margin: 4px auto 0; padding-bottom: 10px; }
+#printBill .title { padding: 10px 0 2px; font-weight: bold; font-size: 17px; text-align: center; }
+#printBill .meta { font-size: 12px; margin-bottom: 4px; }
+#printBill table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#printBill .items { border-top: 1px dashed; border-bottom: 1px dashed; margin-top: 6px; }
+#printBill .items td { padding: 5px 0; vertical-align: top; border-bottom: 1px dotted; }
+#printBill .items tr:last-child td { border-bottom: none; }
+#printBill .items td:first-child { width: 56%; padding-right: 4px; }
+#printBill .items td:nth-child(2) { width: 24%; }
+#printBill .items td:last-child { width: 20%; }
+#printBill .opt { display: block; font-size: 11.5px; font-style: italic; padding-left: 6px; }
+#printBill .q { display: block; font-size: 12px; }
+#printBill .r { text-align: right; }
+#printBill .sum td { padding: 3px 0; }
+#printBill .sum .total td { font-weight: bold; font-size: 16px; border-top: 1px dashed; padding-top: 6px; }
+#printBill .qr { text-align: center; margin-top: 8px; font-size: 12px; }
+#printBill .qr img { width: 62%; display: block; margin: 0 auto 2px; }
+#printBill .thank { text-align: center; padding: 16px 0 36px; font-style: italic; }
+
+/* ---------- Tem dán ly ---------- */
+#printContent { width: 272px; display: flex; flex-wrap: wrap; align-items: flex-start; }
+#printContent * { font-size: 10px; line-height: 1.25; }
+#printContent .print-item { width: 136px; min-height: 84px; padding: 4px 6px; position: relative; overflow: hidden; break-inside: avoid; page-break-inside: avoid; }
+#printContent.one .print-item { width: 272px; }
+#printContent .print-shop { font-weight: bold; border-bottom: 1px solid; padding-bottom: 1px; margin-bottom: 2px; display: flex; justify-content: space-between; gap: 4px; white-space: nowrap; }
+#printContent .print-time { font-weight: normal; font-size: 8px; align-self: flex-end; }
+#printContent .print-title { font-weight: bold; font-size: 11px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#printContent .print-opt { font-size: 8.5px; min-height: 10px; }
+#printContent .print-topping { min-height: 12px; }
+#printContent .print-topping span { display: block; font-size: 8px; }
+#printContent .print-price { display: flex; justify-content: space-between; font-weight: bold; }
+#printContent .print-price .cup { font-weight: normal; font-size: 8px; }

@@ -1,695 +1,101 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tiệm Trà MER</title>
-    <!-- Favicon -->
-    <link rel="shortcut icon" href="./assets/images/favicon.ico" />
-    <!-- Library / Plugin Css Build -->
-    <link rel="stylesheet" href="./assets/css/core/libs.min.css" />
-    <!-- Custom Css -->
-    <link rel="stylesheet" href="./assets/css/aprycot.css" />
-    <link rel="stylesheet" href="./assets/css/custom.css" />
-  </head>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c4622d">
+  <title>Tiệm Trà MER — Trà sữa, trà trái cây · Đặt món online</title>
+  <meta name="description" content="Tiệm Trà MER — trà sữa, trà trái cây, sữa tươi, cà phê pha mới mỗi ngày tại Phước Tỉnh. Xem menu và đặt món online, nhận tại quán hoặc giao tận nơi.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tiệm Trà MER — Đặt món online">
+  <meta property="og:description" content="Trà sữa, trà trái cây, sữa tươi, cà phê pha mới mỗi ngày. Đặt món online, nhận tại quán hoặc giao tận nơi.">
+  <meta property="og:image" content="assets/img/icons/icon-512.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/img/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/pos.css">
+  <link rel="stylesheet" href="css/shop.css">
+  <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Tiệm Trà MER","servesCuisine":"Trà sữa","address":{"@type":"PostalAddress","streetAddress":"E39 tổ 3, ấp Phước Thiện, xã Phước Tỉnh","addressCountry":"VN"}}</script>
+</head>
+<body class="shop-body">
+  <header class="shop-top" id="top">
+    <a class="shop-brand" href="#"><img src="assets/img/logo.webp" alt="Logo"><span id="tName">Tiệm Trà MER</span></a>
+    <span class="grow"></span>
+    <button class="btn btn-ghost btn-sm" id="myOrdersBtn" hidden>🧾 <span class="hide-xs">Đơn của tôi</span> <span class="count-dot" id="myCount" hidden></span></button>
+    <button class="btn btn-primary btn-sm" id="cartBtn">🛒 <span id="cartCount">0</span></button>
+  </header>
 
-  <body style="background: #ffe7bb7d">
-    <main class="main-content">
-      <div id="user">
-        <div class="position-relative navbar">
-          <!--Nav Start-->
-          <nav class="nav navbar navbar-expand-lg navbar-light iq-navbar">
-            <div class="container-fluid navbar-inner">
-              <a href="/index.html" class="navbar-brand">
-                <!--Logo start-->
-                <!--logo End-->
-              </a>
-              <div
-                class="sidebar-toggle"
-                data-toggle="sidebar"
-                data-active="true"
-              >
-                <i class="icon">
-                  <svg width="20px" height="20px" viewBox="0 0 24 24">
-                    <path
-                      fill="currentColor"
-                      d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z"
-                    />
-                  </svg>
-                </i>
-              </div>
-              <div class="input-group search-input">
-                <span class="input-group-text" id="search-input">
-                  <svg
-                    width="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <circle
-                      cx="11.7669"
-                      cy="11.7666"
-                      r="8.98856"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ></circle>
-                    <path
-                      d="M18.0186 18.4851L21.5426 22"
-                      stroke="currentColor"
-                      stroke-width="1.5"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    ></path>
-                  </svg>
-                </span>
-                <input
-                  type="text"
-                  class="form-control"
-                  placeholder="Tìm kiếm..."
-                  id="search_input"
-                />
-              </div>
-              <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbarSupportedContent"
-                aria-controls="navbarSupportedContent"
-                aria-expanded="false"
-                aria-label="Toggle navigation"
-              >
-                <span class="navbar-toggler-icon">
-                  <span class="navbar-toggler-bar bar1 mt-2"></span>
-                  <span class="navbar-toggler-bar bar2"></span>
-                  <span class="navbar-toggler-bar bar3"></span>
-                </span>
-              </button>
-              <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul
-                  class="navbar-nav ms-auto align-items-center navbar-list mb-2 mb-lg-0"
-                >
-                  <li class="nav-item dropdown">
-                    <a
-                      class="nav-link py-0 d-flex align-items-center"
-                      href="javascript:;"
-                    >
-                      <img
-                        src="./assets/images/avatars/mer.jpg"
-                        alt="User-Profile"
-                        class="img-fluid avatar avatar-50 avatar-rounded"
-                      />
-                      <div class="caption ms-3 d-md-block">
-                        <h6 class="mb-0 caption-title">Tiệm trà Mer</h6>
-                        <p
-                          class="mb-0 caption-sub-title"
-                          onclick="window.location.href='admin.html'"
-                        >
-                          Admin
-                        </p>
-                      </div>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </nav>
-          <!-- Nav Header Component Start -->
-          <!-- Nav Header Component End -->
-          <!--Nav End-->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="open-badge" id="openBadge">…</span>
+        <h1 id="hName">Tiệm Trà MER</h1>
+        <p class="hero-slogan" id="hSlogan">Trà sữa & trà trái cây pha mới mỗi ngày</p>
+        <div class="hero-meta">
+          <div>📍 <span id="hAddr"></span></div>
+          <div>🕘 <span id="hHours"></span></div>
         </div>
-        <div class="content-inner py-0 main-noidung">
-          <div class="row">
-            <div class="col-md-12 col-lg-8 p-0">
-              <div class="card-transparent bg-transparent mb-0">
-                <div class="card-body">
-                  <!-- CATEGORY -->
-                  <div class="swiper-container d-slider2">
-                    <div class="swiper-wrapper">
-                      <div
-                        class="swiper-slide"
-                        onclick="handleClickCategory('ALL',this)"
-                      >
-                        <div class="card active category-menu">
-                          <div class="card-body">
-                            <div class="text-center">
-                              <h6
-                                class="heading-title fw-bolder category-title"
-                              >
-                                Tất cả
-                              </h6>
-                              <div class="category-image">
-                                <img src="./assets/images/logo.png" alt="" />
-                              </div>
-                              <div
-                                class="category-icon"
-                                style="transform: rotate(90deg)"
-                              >
-                                <svg
-                                  width="24"
-                                  height="24"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <rect
-                                    width="24"
-                                    height="24"
-                                    rx="12"
-                                    fill="#fff"
-                                  />
-                                  <path
-                                    d="M10.25 8.5L13.75 12L10.25 15.5"
-                                    stroke="#EA6A12"
-                                    stroke-width="1.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div
-                        class="swiper-slide"
-                        onclick="handleClickCategory('TRASUA',this)"
-                      >
-                        <div class="card category-menu">
-                          <div class="card-body">
-                            <div class="text-center">
-                              <h6
-                                class="heading-title fw-bolder category-title"
-                              >
-                                Trà sữa
-                              </h6>
-                              <div class="category-image">
-                                <img
-                                  src="./assets/images/bubble-tea.png"
-                                  alt=""
-                                />
-                              </div>
-                              <div
-                                class="category-icon"
-                                style="transform: rotate(90deg)"
-                              >
-                                <svg
-                                  width="24"
-                                  height="24"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <rect
-                                    width="24"
-                                    height="24"
-                                    rx="12"
-                                    fill="#fff"
-                                  />
-                                  <path
-                                    d="M10.25 8.5L13.75 12L10.25 15.5"
-                                    stroke="#EA6A12"
-                                    stroke-width="1.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div
-                        class="swiper-slide"
-                        onclick="handleClickCategory('TRA',this)"
-                      >
-                        <div class="card category-menu">
-                          <div class="card-body">
-                            <div class="text-center">
-                              <h6
-                                class="heading-title fw-bolder category-title"
-                              >
-                                Trà
-                              </h6>
-                              <div class="category-image">
-                                <img
-                                  src="./assets/images/milk-tea.png"
-                                  alt=""
-                                />
-                              </div>
-                              <div
-                                class="category-icon"
-                                style="transform: rotate(90deg)"
-                              >
-                                <svg
-                                  width="24"
-                                  height="24"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <rect
-                                    width="24"
-                                    height="24"
-                                    rx="12"
-                                    fill="#fff"
-                                  />
-                                  <path
-                                    d="M10.25 8.5L13.75 12L10.25 15.5"
-                                    stroke="#EA6A12"
-                                    stroke-width="1.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div
-                        class="swiper-slide"
-                        onclick="handleClickCategory('MILKFOAM',this)"
-                      >
-                        <div class="card category-menu">
-                          <div class="card-body">
-                            <div class="text-center">
-                              <h6
-                                class="heading-title fw-bolder category-title"
-                              >
-                                MILKFOAM
-                              </h6>
-                              <div class="category-image">
-                                <img
-                                  src="./assets/images/milkfoam.png"
-                                  alt=""
-                                />
-                              </div>
-                              <div
-                                class="category-icon"
-                                style="transform: rotate(90deg)"
-                              >
-                                <svg
-                                  width="24"
-                                  height="24"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <rect
-                                    width="24"
-                                    height="24"
-                                    rx="12"
-                                    fill="#fff"
-                                  />
-                                  <path
-                                    d="M10.25 8.5L13.75 12L10.25 15.5"
-                                    stroke="#EA6A12"
-                                    stroke-width="1.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div
-                        class="swiper-slide"
-                        onclick="handleClickCategory('SUATUOI',this)"
-                      >
-                        <div class="card category-menu">
-                          <div class="card-body">
-                            <div class="text-center">
-                              <h6
-                                class="heading-title fw-bolder category-title"
-                              >
-                                Sữa tươi
-                              </h6>
-                              <div class="category-image">
-                                <img src="./assets/images/milk.png" alt="" />
-                              </div>
-                              <div
-                                class="category-icon"
-                                style="transform: rotate(90deg)"
-                              >
-                                <svg
-                                  width="24"
-                                  height="24"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <rect
-                                    width="24"
-                                    height="24"
-                                    rx="12"
-                                    fill="#fff"
-                                  />
-                                  <path
-                                    d="M10.25 8.5L13.75 12L10.25 15.5"
-                                    stroke="#EA6A12"
-                                    stroke-width="1.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div
-                        class="swiper-slide"
-                        onclick="handleClickCategory('COFFEE',this)"
-                      >
-                        <div class="card category-menu">
-                          <div class="card-body">
-                            <div class="text-center">
-                              <h6
-                                class="heading-title fw-bolder category-title"
-                              >
-                                COFFEE
-                              </h6>
-                              <div class="category-image">
-                                <img
-                                  src="./assets/images/coffee-cup.png"
-                                  alt=""
-                                />
-                              </div>
-                              <div
-                                class="category-icon"
-                                style="transform: rotate(90deg)"
-                              >
-                                <svg
-                                  width="24"
-                                  height="24"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <rect
-                                    width="24"
-                                    height="24"
-                                    rx="12"
-                                    fill="#fff"
-                                  />
-                                  <path
-                                    d="M10.25 8.5L13.75 12L10.25 15.5"
-                                    stroke="#EA6A12"
-                                    stroke-width="1.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <div
-                        class="swiper-slide"
-                        onclick="handleClickCategory('BANH',this)"
-                      >
-                        <div class="card category-menu">
-                          <div class="card-body">
-                            <div class="text-center">
-                              <h6
-                                class="heading-title fw-bolder category-title"
-                              >
-                                Bánh
-                              </h6>
-                              <div class="category-image">
-                                <img src="./assets/images/cupcake.png" alt="" />
-                              </div>
-                              <div
-                                class="category-icon"
-                                style="transform: rotate(90deg)"
-                              >
-                                <svg
-                                  width="24"
-                                  height="24"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  xmlns="http://www.w3.org/2000/svg"
-                                >
-                                  <rect
-                                    width="24"
-                                    height="24"
-                                    rx="12"
-                                    fill="#fff"
-                                  />
-                                  <path
-                                    d="M10.25 8.5L13.75 12L10.25 15.5"
-                                    stroke="#EA6A12"
-                                    stroke-width="1.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                  />
-                                </svg>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!-- MENU -->
-                  <div
-                    class="col-xl-12 col-lg-12 dish-card-horizontal mt-2"
-                    style="
-                      max-height: 62.5vh;
-                      height: 62.5vh;
-                      overflow-y: auto;
-                      overflow-x: hidden;
-                    "
-                  >
-                    <div
-                      class="row"
-                      id="menu_items"
-                      style="padding-bottom: 50px"
-                    ></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-12 col-lg-4 mt-5">
-              <div class="row">
-                <div class="col-md-12 col-lg-12">
-                  <div class="card">
-                    <div class="card-header">
-                      <div class="d-flex align-items-center">
-                        <h4 class="list-main">HÓA ĐƠN</h4>
-                        <button
-                          class="btn btn-primary btn-xs rounded-pill ms-3"
-                          onclick="newBill()"
-                          id="newBill"
-                        >
-                          Tạo đơn mới (F4)
-                        </button>
-                        <button
-                          class="btn btn-info btn-xs rounded-pill ms-3"
-                          onclick="openSaleModal()"
-                          id="settingSale"
-                        >
-                          <svg
-                            width="22"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg"
-                          >
-                            <path
-                              fill-rule="evenodd"
-                              clip-rule="evenodd"
-                              d="M20.8064 7.62361L20.184 6.54352C19.6574 5.6296 18.4905 5.31432 17.5753 5.83872V5.83872C17.1397 6.09534 16.6198 6.16815 16.1305 6.04109C15.6411 5.91402 15.2224 5.59752 14.9666 5.16137C14.8021 4.88415 14.7137 4.56839 14.7103 4.24604V4.24604C14.7251 3.72922 14.5302 3.2284 14.1698 2.85767C13.8094 2.48694 13.3143 2.27786 12.7973 2.27808H11.5433C11.0367 2.27807 10.5511 2.47991 10.1938 2.83895C9.83644 3.19798 9.63693 3.68459 9.63937 4.19112V4.19112C9.62435 5.23693 8.77224 6.07681 7.72632 6.0767C7.40397 6.07336 7.08821 5.98494 6.81099 5.82041V5.82041C5.89582 5.29601 4.72887 5.61129 4.20229 6.52522L3.5341 7.62361C3.00817 8.53639 3.31916 9.70261 4.22975 10.2323V10.2323C4.82166 10.574 5.18629 11.2056 5.18629 11.8891C5.18629 12.5725 4.82166 13.2041 4.22975 13.5458V13.5458C3.32031 14.0719 3.00898 15.2353 3.5341 16.1454V16.1454L4.16568 17.2346C4.4124 17.6798 4.82636 18.0083 5.31595 18.1474C5.80554 18.2866 6.3304 18.2249 6.77438 17.976V17.976C7.21084 17.7213 7.73094 17.6516 8.2191 17.7822C8.70725 17.9128 9.12299 18.233 9.37392 18.6717C9.53845 18.9489 9.62686 19.2646 9.63021 19.587V19.587C9.63021 20.6435 10.4867 21.5 11.5433 21.5H12.7973C13.8502 21.5001 14.7053 20.6491 14.7103 19.5962V19.5962C14.7079 19.088 14.9086 18.6 15.2679 18.2407C15.6272 17.8814 16.1152 17.6807 16.6233 17.6831C16.9449 17.6917 17.2594 17.7798 17.5387 17.9394V17.9394C18.4515 18.4653 19.6177 18.1544 20.1474 17.2438V17.2438L20.8064 16.1454C21.0615 15.7075 21.1315 15.186 21.001 14.6964C20.8704 14.2067 20.55 13.7894 20.1108 13.5367V13.5367C19.6715 13.284 19.3511 12.8666 19.2206 12.3769C19.09 11.8873 19.16 11.3658 19.4151 10.928C19.581 10.6383 19.8211 10.3982 20.1108 10.2323V10.2323C21.0159 9.70289 21.3262 8.54349 20.8064 7.63277V7.63277V7.62361Z"
-                              stroke="currentColor"
-                              stroke-width="1.5"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            ></path>
-                            <circle
-                              cx="12.1747"
-                              cy="11.8891"
-                              r="2.63616"
-                              stroke="currentColor"
-                              stroke-width="1.5"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                            ></circle>
-                          </svg>
-                          Khuyến mãi
-                        </button>
-                      </div>
-
-                      <div
-                        class="total"
-                        style="
-                          display: flex;
-                          justify-content: end;
-                          align-items: center;
-                        "
-                      >
-                        <p id="total_quantity"></p>
-                        <p id="total_money"></p>
-                      </div>
-                    </div>
-
-                    <div class="card-body">
-                      <div id="bill_items"></div>
-
-                      <div
-                        class="text-center mt-5 d-flex justify-content-center"
-                      >
-                        <button
-                          class="btn btn-warning rounded-pill me-3"
-                          onclick="printPage()"
-                        >
-                          In tem (F1)
-                        </button>
-                        <button
-                          class="btn btn-success rounded-pill"
-                          onclick="printBill()"
-                        >
-                          Tính tiền (F2)
-                        </button>
-
-                        <button
-                          class="btn btn-danger rounded-pill ms-3"
-                          onclick="printBillKM()"
-                          id="khuyenmai"
-                        >
-                          Khuyến mãi
-                        </button>
-                        <button
-                          class="btn btn-danger ms-3 rounded-pill"
-                          id="button-countDown"
-                          onclick="cancelBill()"
-                        >
-                          X <span id="timeOut">10</span>s
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#menu">Đặt món ngay</a>
+          <a class="btn btn-outline btn-lg" id="callBtn" href="#">📞 Gọi quán</a>
         </div>
       </div>
+      <img class="hero-bear" src="assets/img/logo.webp" alt="" width="256" height="256">
+    </div>
+  </section>
 
-      <!-- Footer Section Start -->
-      <footer class="footer">
-        <div class="footer-body">
-          <div class="right-panel">
-            © Tiệm trà MER
-            <script>
-              document.write(new Date().getFullYear());
-            </script>
-            , Theme <a href="https://iqonic.design/">Aprycot®</a>.
-          </div>
-        </div>
-      </footer>
-      <!-- Footer Section End -->
-    </main>
+  <div class="wrap-shop">
+    <div class="notice" id="notice" hidden></div>
+    <div class="promo-strip" id="promos" hidden></div>
+  </div>
 
-    <div
-      class="modal fade"
-      id="toppingModal"
-      data-bs-backdrop="static"
-      data-bs-keyboard="false"
-      tabindex="-1"
-      aria-labelledby="staticBackdropLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">Thêm Topping</h5>
-          </div>
-          <div class="modal-body" style="background: rgba(255, 231, 187, 0.49)">
-            <div class="row">
-              <div id="topping_items" class="row"></div>
-            </div>
-          </div>
-
-          <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              onclick="closeAddTopping()"
-            >
-              Đóng
-            </button>
-            <button
-              type="button"
-              class="btn btn-primary"
-              onclick="handleAddItemTopping()"
-            >
-              Thêm
-            </button>
-          </div>
-        </div>
+  <section class="menu-sec" id="menu">
+    <div class="menu-sticky">
+      <div class="wrap-shop">
+        <div class="search"><input class="input" id="search" placeholder="Tìm món bạn thích…" autocomplete="off"></div>
+        <nav class="cats" id="cats"></nav>
       </div>
     </div>
-    <div
-      class="modal fade"
-      id="saleModal"
-      data-bs-backdrop="static"
-      data-bs-keyboard="false"
-      tabindex="-1"
-      aria-labelledby="staticBackdropLabel"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-md">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLabel">
-              Cài đặt khuyến mãi
-            </h5>
-          </div>
-          <div class="modal-body" style="background: rgba(255, 231, 187, 0.49)">
-            <div class="row">
-              <div class="form-group">
-                <label class="form-label" for="exampleInputNumber1"
-                  >Phần trăm khuyến mãi</label
-                >
-                <input type="number" class="form-control" id="saleInput" />
-              </div>
-            </div>
-          </div>
+    <div class="wrap-shop" id="menuList">
+      <div class="shop-grid"><div class="skeleton" style="height:260px"></div><div class="skeleton" style="height:260px"></div><div class="skeleton" style="height:260px"></div></div>
+    </div>
+  </section>
 
-          <div class="modal-footer">
-            <button
-              type="button"
-              class="btn btn-secondary"
-              onclick="closeSaleModal()"
-            >
-              Đóng
-            </button>
-            <button
-              type="button"
-              class="btn btn-success"
-              onclick="handleSaveSale()"
-            >
-              Lưu
-            </button>
-          </div>
-        </div>
+  <section class="info-sec" id="info">
+    <div class="wrap-shop info-grid">
+      <div class="card">
+        <h3>Ghé quán</h3>
+        <p class="mt-2" id="iAddr"></p>
+        <p class="muted small" id="iNote"></p>
+        <a class="btn btn-soft btn-sm mt-3" id="mapBtn" target="_blank" rel="noopener">🗺 Chỉ đường Google Maps</a>
+      </div>
+      <div class="card">
+        <h3>Giờ mở cửa</h3>
+        <p class="mt-2 big" id="iHours"></p>
+        <p class="muted small">Tất cả các ngày trong tuần</p>
+      </div>
+      <div class="card">
+        <h3>Liên hệ</h3>
+        <div class="col mt-2" id="iContact"></div>
       </div>
     </div>
-    <div id="printContent"></div>
-    <div id="printBill"></div>
-    <!-- Wrapper End-->
-    <!-- Required Library Bundle Script -->
-    <script src="./assets/js/core/libs.min.js"></script>
-    <!-- External Library Bundle Script -->
-    <script src="./assets/js/core/external.min.js"></script>
-    <!-- Mapchart JavaScript -->
-    <script src="./assets/js/charts/dashboard.js"></script>
+  </section>
 
-    <script src="./main.js"></script>
-    <script type="module" src="./index.js"></script>
-  </body>
+  <footer class="shop-foot">
+    <div class="wrap-shop row between wrap">
+      <span>© <span id="year"></span> <span id="fName">Tiệm Trà MER</span></span>
+      <a href="login.html" class="muted small">Nhân viên đăng nhập</a>
+    </div>
+  </footer>
+
+  <button class="cart-fab shop-fab" id="cartFab" hidden>
+    <span class="fab-count" id="fabCount">0</span><span class="grow">Xem giỏ hàng</span><b id="fabTotal">0đ</b>
+  </button>
+
+  <script type="module" src="js/shop.js"></script>
+</body>
 </html>
