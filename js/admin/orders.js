@@ -26,7 +26,7 @@ export async function render(view, ctx) {
       <select class="input" id="source"><option value="">Mọi nguồn</option><option value="pos">Tại quầy</option><option value="online">Online</option></select>
       <select class="input" id="pay"><option value="">Mọi hình thức</option><option value="cash">Tiền mặt</option><option value="transfer">Chuyển khoản</option></select>
       <span class="grow"></span>
-      <button class="btn btn-outline" id="export">⬇ Xuất Excel</button>
+      <button class="btn btn-outline" id="export"><i class='fa-solid fa-download'></i> Xuất Excel</button>
     </div>
     <div class="kpi-grid" id="sum"></div>
     <div class="card"><div class="table-wrap"><table class="table">
@@ -61,7 +61,7 @@ export async function render(view, ctx) {
         <td class="small">${PAY_LABEL[o.payment?.method] || "—"}</td>
         <td class="r b nowrap">${money(o.total)}</td>
         <td>${statusBadge(o.status)}</td></tr>`).join("")
-      : `<tr><td colspan="8"><div class="empty"><div class="em-ic">🧾</div>Không có đơn trong khoảng này</div></td></tr>`;
+      : `<tr><td colspan="8"><div class="empty"><div class="em-ic"><i class='fa-solid fa-receipt'></i></div>Không có đơn trong khoảng này</div></td></tr>`;
     $("#pager").innerHTML = pages > 1 ? Array.from({ length: pages }, (_, i) => `<button class="btn btn-sm ${i === page ? "btn-primary" : "btn-outline"}" data-pg="${i}">${i + 1}</button>`).join("") : "";
   };
   const load = async () => {

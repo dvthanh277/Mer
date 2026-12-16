@@ -76,6 +76,6 @@ export function toppingStats(orders) {
 export const pct = (a, b) => (b ? Math.round(((a - b) / b) * 100) : a ? 100 : 0);
 export const deltaHTML = (a, b, label = "so với hôm qua") => {
   const p = pct(a, b);
-  return `<div class="d ${p > 0 ? "up" : p < 0 ? "down" : "flat"}">${p > 0 ? "▲" : p < 0 ? "▼" : "•"} ${Math.abs(p)}% ${label}</div>`;
+  return `<div class="d ${p > 0 ? "up" : p < 0 ? "down" : "flat"}">${p > 0 ? "<i class='fa-solid fa-arrow-trend-up'></i>" : p < 0 ? "<i class='fa-solid fa-arrow-trend-down'></i>" : "<i class='fa-solid fa-minus'></i>"} ${Math.abs(p)}% ${label}</div>`;
 };
 export const hourLabel = (h) => pad(h) + "h";

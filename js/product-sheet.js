@@ -44,7 +44,7 @@ export function openProductSheet(product, catalog, opts = {}) {
         <div class="tp-list">${toppings.map((t) => `
           <div class="tp-row ${t.soldOut ? "is-out" : ""}" data-tp="${esc(t.id)}" data-sizes="${esc((t.onlySizes || []).join(","))}">
             <div class="grow"><div class="b small">${esc(t.name)}</div><div class="muted xs">+${money(t.price)}${t.soldOut ? " · Hết" : ""}</div></div>
-            <div class="stepper"><button type="button" data-d="-1" aria-label="Bớt">−</button><span>${tq[t.id] || 0}</span><button type="button" data-d="1" aria-label="Thêm" ${t.soldOut ? "disabled" : ""}>+</button></div>
+            <div class="stepper"><button type="button" data-d="-1" aria-label="Bớt"><i class='fa-solid fa-minus'></i></button><span>${tq[t.id] || 0}</span><button type="button" data-d="1" aria-label="Thêm" ${t.soldOut ? "disabled" : ""}><i class='fa-solid fa-plus'></i></button></div>
           </div>`).join("")}</div></div>` : ""}
       <div class="opt-group"><div class="opt-title">Ghi chú</div>
         <input class="input" name="note" maxlength="120" placeholder="VD: ít ngọt, thêm đá riêng…" value="${esc(init.note || "")}"></div>
@@ -52,7 +52,7 @@ export function openProductSheet(product, catalog, opts = {}) {
 
   const m = openModal(body, {
     title: "", size: "md", sheet: true,
-    footer: `<div class="stepper stepper-lg"><button type="button" data-q="-1" aria-label="Bớt">−</button><span id="ps-qty">${qty}</span><button type="button" data-q="1" aria-label="Thêm">+</button></div>
+    footer: `<div class="stepper stepper-lg"><button type="button" data-q="-1" aria-label="Bớt"><i class='fa-solid fa-minus'></i></button><span id="ps-qty">${qty}</span><button type="button" data-q="1" aria-label="Thêm"><i class='fa-solid fa-plus'></i></button></div>
              <button class="btn btn-primary btn-lg grow" id="ps-submit"></button>`,
   });
   m.el.querySelector(".modal").classList.add("modal-product");

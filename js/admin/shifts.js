@@ -8,7 +8,7 @@ export const title = "Ca làm việc";
 export async function render(view, ctx) {
   view.innerHTML = `
     <div class="toolbar"><p class="muted small grow">Lịch sử mở / đóng ca và đối soát tiền mặt. Nhân viên mở và đóng ca ở màn hình bán hàng.</p>
-      <button class="btn btn-outline" id="exp">⬇ Xuất Excel</button></div>
+      <button class="btn btn-outline" id="exp"><i class='fa-solid fa-download'></i> Xuất Excel</button></div>
     <div class="card"><div class="table-wrap"><table class="table">
       <thead><tr><th>Mở ca</th><th>Đóng ca</th><th>Nhân viên</th><th class="r">Đầu ca</th><th class="r">Doanh thu</th><th class="r">Tiền mặt phải có</th><th class="r">Thực đếm</th><th class="r">Chênh lệch</th></tr></thead>
       <tbody id="rows"><tr><td colspan="8"><div class="skeleton" style="height:60px"></div></td></tr></tbody></table></div></div>`;
@@ -26,7 +26,7 @@ export async function render(view, ctx) {
         <td class="r">${sum ? money(sum.expectedCash) : "—"}</td>
         <td class="r">${s.countedCash !== undefined ? money(s.countedCash) : "—"}</td>
         <td class="r b ${s.diff < 0 ? "text-danger" : s.diff > 0 ? "text-warn" : "text-ok"}">${s.diff !== undefined ? (s.diff > 0 ? "+" : "") + money(s.diff) : "—"}</td></tr>`;
-    }).join("") : `<tr><td colspan="8"><div class="empty"><div class="em-ic">🕘</div>Chưa có ca nào</div></td></tr>`;
+    }).join("") : `<tr><td colspan="8"><div class="empty"><div class="em-ic"><i class='fa-solid fa-clock'></i></div>Chưa có ca nào</div></td></tr>`;
   });
   view.querySelector("#rows").onclick = async (e) => {
     const tr = e.target.closest("[data-id]");
@@ -50,7 +50,7 @@ export async function render(view, ctx) {
       <div class="sum-row"><span>Đơn huỷ</span><b>${sum.cancelled}</b></div>
       <div class="sum-row total"><span>Tiền mặt phải có</span><span>${money(sum.expectedCash)}</span></div>
       ${s.countedCash !== undefined ? `<div class="sum-row"><span>Thực đếm</span><b>${money(s.countedCash)}</b></div><div class="sum-row"><span>Chênh lệch</span><b class="${s.diff < 0 ? "text-danger" : ""}">${money(s.diff)}</b></div>` : ""}
-      ${s.note ? `<div class="warn-box mt-2">📝 ${esc(s.note)}</div>` : ""}`, { title: `Ca ${fmtTime(s.openedAt)} ${fmtDateTime(s.openedAt).split(" ")[1]}`, size: "sm" });
+      ${s.note ? `<div class="warn-box mt-2"><i class='fa-solid fa-note-sticky'></i> ${esc(s.note)}</div>` : ""}`, { title: `Ca ${fmtTime(s.openedAt)} ${fmtDateTime(s.openedAt).split(" ")[1]}`, size: "sm" });
   };
   view.querySelector("#exp").onclick = () => downloadCSV(`ca-lam-viec_${toInputDate(Date.now())}.csv`, [
     ["Mở ca", "Người mở", "Đóng ca", "Người đóng", "Đầu ca", "Số đơn", "Doanh thu", "Tiền mặt", "Chuyển khoản", "Tiền mặt phải có", "Thực đếm", "Chênh lệch", "Ghi chú"],

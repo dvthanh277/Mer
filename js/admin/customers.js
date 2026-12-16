@@ -13,7 +13,7 @@ export async function render(view, ctx) {
       <div class="search"><input class="input" id="q" placeholder="Tìm tên hoặc SĐT…"></div>
       <select class="input" id="sort"><option value="lastOrderAt">Mới mua gần đây</option><option value="totalSpent">Chi tiêu nhiều nhất</option><option value="orderCount">Mua nhiều lần nhất</option><option value="points">Nhiều điểm nhất</option></select>
       <span class="grow"></span>
-      <button class="btn btn-outline" id="exp">⬇ Xuất Excel</button>
+      <button class="btn btn-outline" id="exp"><i class='fa-solid fa-download'></i> Xuất Excel</button>
     </div>
     <p class="muted small mb-3">${L.enabled ? `Tích điểm: mỗi ${money(L.earnPer)} = 1 điểm · 1 điểm = ${money(L.pointValue)} khi đổi. Khách được tích điểm khi nhân viên nhập SĐT ở quầy hoặc đặt online.` : "Chương trình tích điểm đang tắt (bật trong Cài đặt)."}</p>
     <div class="kpi-grid" id="kpi"></div>
@@ -33,7 +33,7 @@ export async function render(view, ctx) {
         <td class="r">${num(c.orderCount || 0)}</td><td class="r">${money(c.totalSpent || 0)}</td><td class="r b">${num(c.points || 0)}</td>
         <td class="small">${c.lastOrderAt ? fmtDateTime(c.lastOrderAt) : "—"}</td>
         <td class="actions"><button class="btn btn-sm btn-soft" data-open>Chi tiết</button></td></tr>`).join("")
-      : `<tr><td colspan="7"><div class="empty"><div class="em-ic">👥</div>Chưa có khách hàng</div></td></tr>`;
+      : `<tr><td colspan="7"><div class="empty"><div class="em-ic"><i class='fa-solid fa-users'></i></div>Chưa có khách hàng</div></td></tr>`;
   };
   const unsub = onValue(ref(db, "customers"), (s) => { customers = toList(s.val()); draw(); });
   view.querySelector("#q").oninput = debounce((e) => { q = e.target.value; draw(); }, 150);

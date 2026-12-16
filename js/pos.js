@@ -72,7 +72,7 @@ function renderCats() {
   const cats = catalog.categories.filter((c) => c.active !== false);
   const all = visibleProducts();
   $("#cats").innerHTML = [`<button class="chip ${activeCat === "all" ? "active" : ""}" data-cat="all">Tất cả <span class="n">${all.length}</span></button>`,
-    `<button class="chip ${activeCat === "best" ? "active" : ""}" data-cat="best">🔥 Bán chạy</button>`,
+    `<button class="chip ${activeCat === "best" ? "active" : ""}" data-cat="best"><i class='fa-solid fa-fire'></i> Bán chạy</button>`,
     ...cats.map((c) => `<button class="chip ${activeCat === c.id ? "active" : ""}" data-cat="${esc(c.id)}">${esc(c.name)} <span class="n">${all.filter((p) => p.categoryId === c.id).length}</span></button>`),
   ].join("");
 }
@@ -100,7 +100,7 @@ function renderProducts() {
       </button>
       <div class="pc-sizes">${sizes.map((z) => `<button class="pc-size" data-add="${esc(p.id)}" data-size="${esc(z.name)}" ${p.soldOut ? "disabled" : ""}>${multi ? esc(z.name) : "Thêm"}<b>${num(z.price)}</b></button>`).join("")}</div>
     </article>`;
-  }).join("") : `<div class="empty" style="grid-column:1/-1"><div class="em-ic">🔍</div>Không tìm thấy món phù hợp</div>`;
+  }).join("") : `<div class="empty" style="grid-column:1/-1"><div class="em-ic"><i class='fa-solid fa-magnifying-glass'></i></div>Không tìm thấy món phù hợp</div>`;
 }
 
 function quickAdd(pid, size) {
@@ -153,20 +153,20 @@ function renderCart() {
   // Tabs
   $("#cartTabs").innerHTML = carts.map((k, i) => {
     const n = k.lines.reduce((s, l) => s + l.qty, 0);
-    return `<button class="cart-tab ${i === cartIdx ? "active" : ""}" data-tab="${i}">${esc(k.name)}${n ? ` <span class="n">${n}</span>` : ""}${carts.length > 1 ? `<span class="x" data-close="${i}" title="Đóng">✕</span>` : ""}</button>`;
-  }).join("") + `<button class="cart-tab" id="addCart" title="Thêm đơn chờ">＋</button><button class="icon-btn cart-mobile-close" id="closeCart" aria-label="Đóng">✕</button>`;
+    return `<button class="cart-tab ${i === cartIdx ? "active" : ""}" data-tab="${i}">${esc(k.name)}${n ? ` <span class="n">${n}</span>` : ""}${carts.length > 1 ? `<span class="x" data-close="${i}" title="Đóng"><i class='fa-solid fa-xmark'></i></span>` : ""}</button>`;
+  }).join("") + `<button class="cart-tab" id="addCart" title="Thêm đơn chờ"><i class='fa-solid fa-plus'></i></button><button class="icon-btn cart-mobile-close" id="closeCart" aria-label="Đóng"><i class='fa-solid fa-xmark'></i></button>`;
 
   // Khách hàng
   const cu = c.customer;
   $("#cartCustomer").innerHTML = `
     <div class="cust-row">
-      <input class="input input-sm" id="custPhone" inputmode="tel" placeholder="SĐT khách (tích điểm)" value="${esc(cu?.phone || "")}">
+      <input class="input input-sm" id="custPhone" inputmode="tel" placeholder="SĐT tích điểm" aria-label="Số điện thoại khách để tích điểm" value="${esc(cu?.phone || "")}">
       <input class="input input-sm" id="custName" placeholder="Tên khách" value="${esc(cu?.name || "")}">
     </div>
     ${cu?.phone && validPhone(cu.phone) ? `<div class="cust-info">${cu.found
       ? `<span class="badge badge-ok">Khách quen</span> <span>${num(cu.points || 0)} điểm · ${cu.orderCount || 0} đơn</span>`
       : `<span class="badge badge-info">Khách mới</span>`}
-      ${catalog.settings.loyalty.enabled && cu.found && cu.points > 0 ? `<button class="btn btn-soft btn-sm" id="usePoints">${c.points ? `Dùng ${num(c.points)} điểm ✎` : "Dùng điểm"}</button>` : ""}</div>` : ""}`;
+      ${catalog.settings.loyalty.enabled && cu.found && cu.points > 0 ? `<button class="btn btn-soft btn-sm" id="usePoints">${c.points ? `Dùng ${num(c.points)} điểm <i class='fa-solid fa-pen'></i>` : "Dùng điểm"}</button>` : ""}</div>` : ""}`;
 
   // Dòng món
   if (!c.lines.length) {
@@ -178,11 +178,11 @@ function renderCart() {
         <div><div class="cl-name" data-edit="${i}" title="Sửa tuỳ chọn">${esc(l.name)}</div>
           ${opt ? `<div class="cl-opt">${esc(opt)}</div>` : ""}
           ${l.toppings.length ? `<div class="cl-tp">+ ${l.toppings.map((t) => esc(t.name) + (t.qty > 1 ? " x" + t.qty : "")).join(", ")}</div>` : ""}
-          ${l.note ? `<div class="cl-opt">📝 ${esc(l.note)}</div>` : ""}</div>
+          ${l.note ? `<div class="cl-opt"><i class='fa-solid fa-note-sticky'></i> ${esc(l.note)}</div>` : ""}</div>
         <div class="cl-price">${money(lineTotal(l))}<div class="cl-unit">${num(unitPrice(l))} / ly</div></div>
         <div class="cl-ctrl">
-          <div class="stepper"><button data-dec="${i}" aria-label="Bớt">−</button><span>${l.qty}</span><button data-inc="${i}" aria-label="Thêm">+</button></div>
-          <div><button class="icon-btn" data-edit="${i}" title="Sửa">✎</button><button class="icon-btn" data-del="${i}" title="Xoá">🗑</button></div>
+          <div class="stepper"><button data-dec="${i}" aria-label="Bớt"><i class='fa-solid fa-minus'></i></button><span>${l.qty}</span><button data-inc="${i}" aria-label="Thêm"><i class='fa-solid fa-plus'></i></button></div>
+          <div><button class="icon-btn" data-edit="${i}" title="Sửa"><i class='fa-solid fa-pen'></i></button><button class="icon-btn" data-del="${i}" title="Xoá"><i class='fa-solid fa-trash-can'></i></button></div>
         </div></div>`;
     }).join("");
   }
@@ -199,8 +199,8 @@ function renderCart() {
   $("#cartSummary").innerHTML = `
     <div class="sum-tools">
       ${promos.length ? `<select class="input" id="promoSel" title="Khuyến mãi">${promoOptions}</select>` : ""}
-      <button class="btn btn-soft" id="manualBtn">${c.manual?.value ? `Giảm ${c.manual.type === "percent" ? c.manual.value + "%" : money(c.manual.value)} ✎` : "％ Giảm giá"}</button>
-      <button class="btn btn-soft" id="noteBtn" title="${esc(c.note || "")}">${c.note ? "📝 Ghi chú ✎" : "📝 Ghi chú"}</button>
+      <button class="btn btn-soft" id="manualBtn">${c.manual?.value ? `Giảm ${c.manual.type === "percent" ? c.manual.value + "%" : money(c.manual.value)} <i class='fa-solid fa-pen'></i>` : "<i class='fa-solid fa-percent'></i> Giảm giá"}</button>
+      <button class="btn btn-soft" id="noteBtn" title="${esc(c.note || "")}">${c.note ? "<i class='fa-solid fa-note-sticky'></i> Ghi chú <i class='fa-solid fa-pen'></i>" : "<i class='fa-solid fa-note-sticky'></i> Ghi chú"}</button>
     </div>
     <div class="sum-row"><span class="muted">Tạm tính (${t.itemCount} món)</span><span>${money(t.subtotal)}</span></div>
     ${t.promoDiscount ? `<div class="sum-row text-ok"><span>KM: ${esc(t.promo.name)}</span><span>−${money(t.promoDiscount)}</span></div>` : ""}
@@ -272,7 +272,7 @@ async function checkout() {
 
   const m = openModal(`
     <div class="pay-total"><div class="lbl">Khách cần trả</div><div class="amt tnum">${money(t.total)}</div><div class="muted small">${t.itemCount} món${c.customer?.phone ? " · " + esc(c.customer.phone) : ""}</div></div>
-    <div class="seg" id="paySeg"><button class="active" data-m="cash">💵 Tiền mặt</button><button data-m="transfer">🏦 Chuyển khoản</button></div>
+    <div class="seg" id="paySeg"><button class="active" data-m="cash"><i class='fa-solid fa-money-bill-wave'></i> Tiền mặt</button><button data-m="transfer"><i class='fa-solid fa-building-columns'></i> Chuyển khoản</button></div>
     <div id="payCash" class="mt-3">
       <label class="field"><span>Khách đưa</span><input class="input amount-input" id="received" inputmode="numeric" value="${num(t.total)}"></label>
       <div class="quick-cash">${suggestions.map((v) => `<button data-v="${v}">${num(v)}</button>`).join("")}</div>
@@ -441,7 +441,7 @@ function onOrders(list) {
   if (knownPending) {
     const fresh = pending.filter((o) => !knownPending.has(o.id));
     if (fresh.length) {
-      toast(`🛵 Có ${fresh.length} đơn online mới!`, "warn", 6000);
+      toast(`Có ${fresh.length} đơn online mới!`, "warn", 6000);
       if (device.sound) beep(4);
       if (document.hidden && "Notification" in window && Notification.permission === "granted")
         new Notification("Đơn online mới", { body: fresh.map((o) => `${orderCode(o)} · ${money(o.total)}`).join(", "), icon: "assets/img/icons/icon-192.png" });
@@ -459,7 +459,7 @@ let drawer = null;
 function openDrawer(kind, title) {
   closeDrawer();
   const back = html(`<div class="drawer-backdrop"></div>`);
-  const el = html(`<aside class="drawer" role="dialog" aria-label="${esc(title)}"><div class="drawer-head"><h3>${title}</h3><button class="icon-btn" aria-label="Đóng">✕</button></div><div class="drawer-body"></div></aside>`);
+  const el = html(`<aside class="drawer" role="dialog" aria-label="${esc(title)}"><div class="drawer-head"><h3>${title}</h3><button class="icon-btn" aria-label="Đóng"><i class='fa-solid fa-xmark'></i></button></div><div class="drawer-body"></div></aside>`);
   document.body.append(back, el);
   requestAnimationFrame(() => { back.classList.add("show"); el.classList.add("show"); });
   back.onclick = closeDrawer;
@@ -483,20 +483,20 @@ function renderOnlineDrawer() {
     return `<div class="ocard ${o.status}" data-id="${esc(o.id)}">
       <div class="ocard-head"><span class="ocard-num">${orderCode(o)}</span>${statusBadge(o.status)}</div>
       <div class="small"><b>${esc(o.customer?.name || "Khách")}</b> · <a href="tel:${esc(o.customer?.phone)}">${esc(o.customer?.phone || "")}</a> · <span class="muted">${timeAgo(o.createdAt)}</span></div>
-      <div class="small">${TYPE_LABEL[o.type] || ""}${o.customer?.address ? " · 📍 " + esc(o.customer.address) : ""}</div>
+      <div class="small">${TYPE_LABEL[o.type] || ""}${o.customer?.address ? " · <i class='fa-solid fa-location-dot'></i> " + esc(o.customer.address) : ""}</div>
       <div class="ocard-items">${itemsHTML(o.items, { compact: true })}</div>
-      ${o.note ? `<div class="warn-box">📝 ${esc(o.note)}</div>` : ""}
-      ${issues.length ? `<div class="warn-box mt-1">⚠ Giá khác menu: ${issues.map(esc).join("; ")}</div>` : ""}
+      ${o.note ? `<div class="warn-box"><i class='fa-solid fa-note-sticky'></i> ${esc(o.note)}</div>` : ""}
+      ${issues.length ? `<div class="warn-box mt-1"><i class='fa-solid fa-triangle-exclamation'></i> Giá khác menu: ${issues.map(esc).join("; ")}</div>` : ""}
       <div class="sum-row mt-1"><span>${PAY_LABEL[o.payment?.method] || ""}${o.discounts?.promo ? " · KM " + esc(o.discounts.promo.name) : ""}${o.shippingFee ? " · ship " + money(o.shippingFee) : ""}</span><b>${money(o.total)}</b></div>
       <div class="ocard-actions">
-        ${o.status === "pending" ? `<button class="btn btn-primary btn-sm" data-act="confirm">✓ Nhận đơn</button>` : ""}
+        ${o.status === "pending" ? `<button class="btn btn-primary btn-sm" data-act="confirm"><i class='fa-solid fa-check'></i> Nhận đơn</button>` : ""}
         ${o.status === "confirmed" ? `<button class="btn btn-sm btn-dark" data-act="ready">Đã pha xong</button>` : ""}
         ${o.status !== "pending" ? `<button class="btn btn-ok btn-sm" data-act="complete">Hoàn tất & thu tiền</button>` : ""}
-        <button class="btn btn-outline btn-sm" data-act="labels">🏷 Tem</button>
-        <button class="btn btn-outline btn-sm" data-act="bill">🖨 Bill</button>
+        <button class="btn btn-outline btn-sm" data-act="labels"><i class='fa-solid fa-tag'></i> Tem</button>
+        <button class="btn btn-outline btn-sm" data-act="bill"><i class='fa-solid fa-print'></i> Bill</button>
         <button class="btn btn-ghost btn-sm text-danger" data-act="cancel">Huỷ</button>
       </div></div>`;
-  }).join("") : `<div class="empty"><div class="em-ic">🛵</div>Không có đơn online đang chờ.<br><span class="small">Đơn mới sẽ hiện ở đây kèm âm báo.</span></div>`;
+  }).join("") : `<div class="empty"><div class="em-ic"><i class='fa-solid fa-motorcycle'></i></div>Không có đơn online đang chờ.<br><span class="small">Đơn mới sẽ hiện ở đây kèm âm báo.</span></div>`;
   drawer.body.querySelectorAll(".ocard").forEach((card) => {
     const o = orders.find((x) => x.id === card.dataset.id);
     card.querySelectorAll("[data-act]").forEach((b) => (b.onclick = () => busy(b, async () => {
@@ -535,7 +535,7 @@ function renderTodayDrawer() {
       <div><div class="b">${orderCode(o)}</div><div class="muted xs">${fmtTime(o.createdAt)}</div></div>
       <div class="grow small ellipsis">${(o.items || []).map((l) => `${l.qty} ${esc(l.name)}`).join(", ")}<div class="xs muted">${PAY_LABEL[o.payment?.method] || ""} ${o.customer?.name ? "· " + esc(o.customer.name) : ""}</div></div>
       <div class="r"><div class="b amt">${money(o.total)}</div>${o.status !== "completed" ? statusBadge(o.status) : o.source === "online" ? '<span class="badge badge-info">Online</span>' : ""}</div>
-    </div>`).join("") : `<div class="empty"><div class="em-ic">🧾</div>Chưa có đơn</div>`}`;
+    </div>`).join("") : `<div class="empty"><div class="em-ic"><i class='fa-solid fa-receipt'></i></div>Chưa có đơn</div>`}`;
   drawer.body.querySelectorAll("[data-f]").forEach((b) => (b.onclick = () => { drawer.filter = b.dataset.f; renderTodayDrawer(); }));
   drawer.body.querySelectorAll(".olist-row").forEach((r) => (r.onclick = () => {
     const o = orders.find((x) => x.id === r.dataset.id);
@@ -549,13 +549,13 @@ function userMenu(btn) {
   const r = btn.getBoundingClientRect();
   const dd = html(`<div class="dropdown" style="top:${r.bottom + 6}px;right:${Math.max(8, innerWidth - r.right)}px">
     <div class="dd-head"><b>${esc(user.name)}</b><div class="muted xs">${user.role === "owner" ? "Chủ quán" : "Nhân viên"}</div></div>
-    ${user.role === "owner" ? `<a href="admin.html">📊 Trang quản lý</a>` : ""}
-    <button data-a="device">🖨 Cài đặt in & âm báo</button>
-    <button data-a="notify">🔔 Bật thông báo trình duyệt</button>
-    <button data-a="keys">⌨️ Phím tắt</button>
-    <button data-a="pw">🔑 Đổi mật khẩu</button>
-    <a href="index.html" target="_blank">🌐 Xem trang khách</a>
-    <button data-a="logout" class="text-danger">↩ Đăng xuất</button>
+    ${user.role === "owner" ? `<a href="admin.html"><i class='fa-solid fa-gauge-high'></i> Trang quản lý</a>` : ""}
+    <button data-a="device"><i class='fa-solid fa-print'></i> Cài đặt in & âm báo</button>
+    <button data-a="notify"><i class='fa-solid fa-bell'></i> Bật thông báo trình duyệt</button>
+    <button data-a="keys"><i class='fa-solid fa-keyboard'></i> Phím tắt</button>
+    <button data-a="pw"><i class='fa-solid fa-key'></i> Đổi mật khẩu</button>
+    <a href="index.html" target="_blank"><i class='fa-solid fa-globe'></i> Xem trang khách</a>
+    <button data-a="logout" class="text-danger"><i class='fa-solid fa-right-from-bracket'></i> Đăng xuất</button>
   </div>`);
   document.body.appendChild(dd);
   const off = (e) => { if (!dd.contains(e.target)) { dd.remove(); document.removeEventListener("mousedown", off); } };
@@ -597,7 +597,7 @@ function deviceDialog() {
       <label class="switch"><input type="checkbox" id="d3" ${device.sound ? "checked" : ""}> Âm báo khi có đơn online</label>
     </div>
     <p class="small muted mt-3">Mẹo: Trên Chrome, chạy với tham số <code>--kiosk-printing</code> để in thẳng ra máy in mặc định, không hiện hộp thoại in.</p>`,
-  { title: "Cài đặt in & âm báo", size: "sm", footer: `<button class="btn btn-outline" id="testBeep">🔔 Thử âm báo</button><button class="btn btn-primary" id="dOk">Lưu</button>` });
+  { title: "Cài đặt in & âm báo", size: "sm", footer: `<button class="btn btn-outline" id="testBeep"><i class='fa-solid fa-bell'></i> Thử âm báo</button><button class="btn btn-primary" id="dOk">Lưu</button>` });
   m.el.querySelector("#testBeep").onclick = () => beep(3);
   m.el.querySelector("#dOk").onclick = () => {
     device.autoPrintBill = m.el.querySelector("#d1").checked;

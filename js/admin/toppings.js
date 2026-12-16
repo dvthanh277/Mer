@@ -14,13 +14,13 @@ export async function render(view, ctx) {
     const list = ctx.catalog.toppings;
     view.querySelector("#rows").innerHTML = list.length ? list.map((t) => `
       <tr data-id="${esc(t.id)}" class="${t.active === false ? "inactive" : ""}">
-        <td><button class="icon-btn" data-up>▲</button><button class="icon-btn" data-down>▼</button></td>
+        <td><button class="icon-btn" data-up title="LÃªn"><i class='fa-solid fa-chevron-up'></i></button><button class="icon-btn" data-down title="Xuá»ng"><i class='fa-solid fa-chevron-down'></i></button></td>
         <td class="b">${esc(t.name)}</td><td class="r">${money(t.price)}</td><td class="r muted">${t.cost ? money(t.cost) : "—"}</td>
         <td>${(t.onlySizes || []).map((s) => `<span class="badge">${esc(s)}</span>`).join(" ") || '<span class="muted small">Mọi size</span>'}</td>
         <td><label class="switch"><input type="checkbox" data-t="active" ${t.active !== false ? "checked" : ""}></label></td>
         <td><label class="switch"><input type="checkbox" data-t="soldOut" ${t.soldOut ? "checked" : ""}></label></td>
-        <td class="actions"><button class="btn btn-sm btn-soft" data-edit>Sửa</button> <button class="icon-btn" data-del>🗑</button></td></tr>`).join("")
-      : `<tr><td colspan="8"><div class="empty"><div class="em-ic">🫧</div>Chưa có topping</div></td></tr>`;
+        <td class="actions"><button class="btn btn-sm btn-soft" data-edit>Sửa</button> <button class="icon-btn" data-del><i class='fa-solid fa-trash-can'></i></button></td></tr>`).join("")
+      : `<tr><td colspan="8"><div class="empty"><div class="em-ic"><i class='fa-solid fa-cookie-bite'></i></div>Chưa có topping</div></td></tr>`;
   };
   draw();
   ctx.onCatalog(draw);

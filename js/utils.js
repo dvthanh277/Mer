@@ -80,8 +80,8 @@ export function toast(message, type = "info", ms = 2800) {
     toastWrap = html(`<div class="toast-wrap" role="status" aria-live="polite"></div>`);
     document.body.appendChild(toastWrap);
   }
-  const icon = { success: "✓", error: "!", warn: "!", info: "i" }[type] || "i";
-  const el = html(`<div class="toast toast-${type}"><span class="toast-ic">${icon}</span><span>${esc(message)}</span></div>`);
+  const icon = { success: "check", error: "xmark", warn: "exclamation", info: "info" }[type] || "info";
+  const el = html(`<div class="toast toast-${type}"><span class="toast-ic"><i class="fa-solid fa-${icon}"></i></span><span>${esc(message)}</span></div>`);
   toastWrap.appendChild(el);
   requestAnimationFrame(() => el.classList.add("show"));
   setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 300); }, ms);
@@ -97,7 +97,7 @@ export function openModal(content, opts = {}) {
   const el = html(`
     <div class="modal-backdrop">
       <div class="modal modal-${opts.size || "md"} ${opts.sheet ? "modal-sheet" : ""}" role="dialog" aria-modal="true">
-        ${opts.title !== undefined ? `<div class="modal-head"><h3>${opts.title}</h3><button class="icon-btn modal-x" aria-label="Đóng">✕</button></div>` : ""}
+        ${opts.title !== undefined ? `<div class="modal-head"><h3>${opts.title}</h3><button class="icon-btn modal-x" aria-label="Đóng"><i class='fa-solid fa-xmark'></i></button></div>` : ""}
         <div class="modal-body"></div>
         ${opts.footer ? `<div class="modal-foot">${opts.footer}</div>` : ""}
       </div>

@@ -27,7 +27,7 @@ export function itemsHTML(items, { compact = false } = {}) {
       <div class="grow"><b>${l.qty} × ${esc(l.name)}</b>
         ${opt ? `<div class="muted xs">${esc(opt)}</div>` : ""}
         ${(l.toppings || []).length ? `<div class="xs text-brand">+ ${l.toppings.map((t) => esc(t.name) + (t.qty > 1 ? " x" + t.qty : "")).join(", ")}</div>` : ""}
-        ${l.note ? `<div class="xs">📝 ${esc(l.note)}</div>` : ""}</div>
+        ${l.note ? `<div class="xs"><i class='fa-solid fa-note-sticky'></i> ${esc(l.note)}</div>` : ""}</div>
       ${compact ? "" : `<div class="r nowrap">${money(unitPrice(l) * l.qty)}</div>`}
     </div>`;
   }).join("");
@@ -55,7 +55,7 @@ export function openOrderDetail(order, ctx) {
     <div class="row between wrap mb-2">${statusBadge(o.status)} ${sourceBadge(o)}</div>
     <div class="grid-2 small">
       <div><span class="muted">Thời gian:</span> ${fmtDateTime(o.createdAt)}</div>
-      <div><span class="muted">Thanh toán:</span> ${PAY_LABEL[o.payment?.method] || "—"} ${o.payment?.paid ? "✓" : "(chưa thu)"}</div>
+      <div><span class="muted">Thanh toán:</span> ${PAY_LABEL[o.payment?.method] || "—"} ${o.payment?.paid ? "<i class='fa-solid fa-check'></i>" : "(chưa thu)"}</div>
       ${o.createdBy?.name ? `<div><span class="muted">Thu ngân:</span> ${esc(o.createdBy.name)}</div>` : ""}
       ${o.completedBy?.name ? `<div><span class="muted">Hoàn tất bởi:</span> ${esc(o.completedBy.name)}</div>` : ""}
       ${o.payment?.received ? `<div><span class="muted">Khách đưa:</span> ${money(o.payment.received)} · thối ${money(o.payment.change || 0)}</div>` : ""}
@@ -63,9 +63,9 @@ export function openOrderDetail(order, ctx) {
     </div>
     ${o.customer?.phone || o.customer?.name ? `<div class="card-lite mt-2 small">
       <b>${esc(o.customer.name || "Khách")}</b> · <a href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone || "")}</a>
-      ${o.customer.address ? `<div>📍 ${esc(o.customer.address)}</div>` : ""}</div>` : ""}
-    ${o.note ? `<div class="warn-box mt-2">📝 ${esc(o.note)}</div>` : ""}
-    ${issues.length ? `<div class="warn-box mt-2">⚠ Giá trong đơn khác menu hiện tại:<br>${issues.map(esc).join("<br>")}</div>` : ""}
+      ${o.customer.address ? `<div><i class='fa-solid fa-location-dot'></i> ${esc(o.customer.address)}</div>` : ""}</div>` : ""}
+    ${o.note ? `<div class="warn-box mt-2"><i class='fa-solid fa-note-sticky'></i> ${esc(o.note)}</div>` : ""}
+    ${issues.length ? `<div class="warn-box mt-2"><i class='fa-solid fa-triangle-exclamation'></i> Giá trong đơn khác menu hiện tại:<br>${issues.map(esc).join("<br>")}</div>` : ""}
     <div class="oi-list mt-3">${itemsHTML(o.items)}</div>
     <hr class="divider">
     ${totalsHTML(o)}
@@ -74,8 +74,8 @@ export function openOrderDetail(order, ctx) {
     title: `Đơn ${orderCode(o)}`, size: "md",
     footer: `${o.status !== "cancelled" && ctx.user ? `<button class="btn btn-ghost text-danger" data-act="cancel">Huỷ đơn</button>` : ""}
       <span class="grow"></span>
-      <button class="btn btn-outline" data-act="labels">🏷 In tem</button>
-      <button class="btn btn-primary" data-act="bill">🖨 In bill</button>`,
+      <button class="btn btn-outline" data-act="labels"><i class='fa-solid fa-tag'></i> In tem</button>
+      <button class="btn btn-primary" data-act="bill"><i class='fa-solid fa-print'></i> In bill</button>`,
   });
   m.el.querySelector('[data-act="bill"]').onclick = () => printBill(o, s);
   m.el.querySelector('[data-act="labels"]').onclick = () => printLabels(o, s, ctx.catalog.categories).then((ok) => ok === false && toast("Đơn không có món cần in tem", "info"));

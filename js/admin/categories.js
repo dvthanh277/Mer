@@ -5,7 +5,7 @@ export const title = "Danh mục";
 
 export async function render(view, ctx) {
   view.innerHTML = `
-    <div class="toolbar"><p class="muted small grow">Danh mục giúp nhóm món trên màn hình bán hàng và trang khách. Kéo thứ tự bằng nút ▲▼.</p>
+    <div class="toolbar"><p class="muted small grow">Danh mục giúp nhóm món trên màn hình bán hàng và trang khách. Kéo thứ tự bằng nút mũi tên.</p>
       <button class="btn btn-primary" id="add">＋ Thêm danh mục</button></div>
     <div class="card"><div class="table-wrap"><table class="table">
       <thead><tr><th style="width:80px">Thứ tự</th><th>Tên</th><th>Loại</th><th>In tem ly</th><th class="r">Số món</th><th>Hiển thị</th><th></th></tr></thead>
@@ -14,14 +14,14 @@ export async function render(view, ctx) {
     const c = ctx.catalog;
     view.querySelector("#rows").innerHTML = c.categories.length ? c.categories.map((x) => `
       <tr data-id="${esc(x.id)}" class="${x.active === false ? "inactive" : ""}">
-        <td><button class="icon-btn" data-up>▲</button><button class="icon-btn" data-down>▼</button></td>
+        <td><button class="icon-btn" data-up title="LÃªn"><i class='fa-solid fa-chevron-up'></i></button><button class="icon-btn" data-down title="Xuá»ng"><i class='fa-solid fa-chevron-down'></i></button></td>
         <td class="b">${esc(x.name)}</td>
         <td>${(x.kind || "drink") === "drink" ? `<span class="badge">Đồ uống</span>` : `<span class="badge badge-warn">Đồ ăn</span>`}</td>
         <td>${x.printLabel === false ? "Không" : "Có"}</td>
         <td class="r">${c.products.filter((p) => p.categoryId === x.id).length}</td>
         <td><label class="switch"><input type="checkbox" data-active ${x.active !== false ? "checked" : ""}></label></td>
-        <td class="actions"><button class="btn btn-sm btn-soft" data-edit>Sửa</button> <button class="icon-btn" data-del>🗑</button></td></tr>`).join("")
-      : `<tr><td colspan="7"><div class="empty"><div class="em-ic">🗂</div>Chưa có danh mục</div></td></tr>`;
+        <td class="actions"><button class="btn btn-sm btn-soft" data-edit>Sửa</button> <button class="icon-btn" data-del><i class='fa-solid fa-trash-can'></i></button></td></tr>`).join("")
+      : `<tr><td colspan="7"><div class="empty"><div class="em-ic"><i class='fa-solid fa-layer-group'></i></div>Chưa có danh mục</div></td></tr>`;
   };
   draw();
   ctx.onCatalog(draw);

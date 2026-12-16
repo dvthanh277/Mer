@@ -11,13 +11,13 @@ export async function render(view, ctx) {
     <div class="kpi-grid" id="kpis"></div>
     <div class="grid-main">
       <div class="col gap-3">
-        <div class="card"><div class="card-head"><h3>Doanh thu 30 ngày</h3><a href="#reports" class="small">Xem báo cáo →</a></div><div id="c30"></div></div>
+        <div class="card"><div class="card-head"><h3>Doanh thu 30 ngày</h3><a href="#reports" class="small">Xem báo cáo <i class='fa-solid fa-arrow-right'></i></a></div><div id="c30"></div></div>
         <div class="card"><div class="card-head"><h3>Hôm nay theo giờ</h3></div><div id="cHour"></div></div>
       </div>
       <div class="col gap-3">
         <div class="card" id="shiftCard"></div>
         <div class="card"><div class="card-head"><h3>Bán chạy hôm nay</h3></div><div id="top"></div></div>
-        <div class="card"><div class="card-head"><h3>Đơn gần đây</h3><a href="#orders" class="small">Tất cả →</a></div><div id="recent"></div></div>
+        <div class="card"><div class="card-head"><h3>Đơn gần đây</h3><a href="#orders" class="small">Tất cả <i class='fa-solid fa-arrow-right'></i></a></div><div id="recent"></div></div>
       </div>
     </div>`;
 
@@ -34,10 +34,10 @@ export async function render(view, ctx) {
     const y = summarize(yesterday);
     const pendingOnline = todayOrders.filter((o) => o.source === "online" && ["pending", "confirmed", "ready"].includes(o.status)).length;
     view.querySelector("#kpis").innerHTML = `
-      <div class="kpi"><span class="ic">💰</span><div class="l">Doanh thu hôm nay</div><div class="v">${money(t.revenue)}</div>${deltaHTML(t.revenue, y.revenue, "so với giờ này hôm qua")}</div>
-      <div class="kpi"><span class="ic">🧾</span><div class="l">Số đơn</div><div class="v">${num(t.orders)}</div>${deltaHTML(t.orders, y.orders, "so với giờ này hôm qua")}</div>
-      <div class="kpi"><span class="ic">🧋</span><div class="l">Số ly / món</div><div class="v">${num(t.items)}</div>${deltaHTML(t.items, y.items, "so với giờ này hôm qua")}</div>
-      <div class="kpi"><span class="ic">🛵</span><div class="l">Đơn online đang chờ</div><div class="v ${pendingOnline ? "text-danger" : ""}">${pendingOnline}</div><div class="d flat">${t.online} đơn online đã xong hôm nay</div></div>`;
+      <div class="kpi"><span class="ic"><i class='fa-solid fa-sack-dollar'></i></span><div class="l">Doanh thu hôm nay</div><div class="v">${money(t.revenue)}</div>${deltaHTML(t.revenue, y.revenue, "so với giờ này hôm qua")}</div>
+      <div class="kpi"><span class="ic"><i class='fa-solid fa-receipt'></i></span><div class="l">Số đơn</div><div class="v">${num(t.orders)}</div>${deltaHTML(t.orders, y.orders, "so với giờ này hôm qua")}</div>
+      <div class="kpi"><span class="ic"><i class='fa-solid fa-mug-hot'></i></span><div class="l">Số ly / món</div><div class="v">${num(t.items)}</div>${deltaHTML(t.items, y.items, "so với giờ này hôm qua")}</div>
+      <div class="kpi"><span class="ic"><i class='fa-solid fa-motorcycle'></i></span><div class="l">Đơn online đang chờ</div><div class="v ${pendingOnline ? "text-danger" : ""}">${pendingOnline}</div><div class="d flat">${t.online} đơn online đã xong hôm nay</div></div>`;
     const days = byDay([...d30, ...todayOrders.filter((o) => o.createdAt >= today0)], addDays(today0, -29), endOfDay());
     barChart(view.querySelector("#c30"), days.map((d, i) => ({
       label: fmtDate(d.t, false), value: d.revenue, alt: i === days.length - 1,

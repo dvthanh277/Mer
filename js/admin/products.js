@@ -27,15 +27,15 @@ export async function render(view, ctx) {
       (!st || (st === "on" && p.active !== false && !p.soldOut) || (st === "out" && p.soldOut) || (st === "off" && p.active === false)));
     $("#rows").innerHTML = list.length ? list.map((p) => `
       <tr class="${p.active === false ? "inactive" : ""}" data-id="${esc(p.id)}">
-        <td><div class="row" style="gap:2px"><button class="icon-btn" data-up title="Lên">▲</button><button class="icon-btn" data-down title="Xuống">▼</button></div></td>
+        <td><div class="row" style="gap:2px"><button class="icon-btn" data-up title="Lên"><i class='fa-solid fa-chevron-up'></i></button><button class="icon-btn" data-down title="Xuống"><i class='fa-solid fa-chevron-down'></i></button></div></td>
         <td><div class="prod-cell"><img class="thumb" src="${productImage(p, c.images)}" alt=""><div><div class="b">${esc(p.name)}</div>${p.description ? `<div class="muted xs ellipsis" style="max-width:260px">${esc(p.description)}</div>` : ""}</div></div></td>
         <td class="small">${esc(c.categories.find((x) => x.id === p.categoryId)?.name || "—")}</td>
         <td class="small nowrap">${(p.sizes || []).map((s) => `${s.name ? `<span class="muted">${esc(s.name)}</span> ` : ""}${num(s.price)}`).join("<br>")}</td>
         <td class="r hide-md">${num(c.stats[p.id] || 0)}</td>
         <td><label class="switch"><input type="checkbox" data-toggle="active" ${p.active !== false ? "checked" : ""}></label></td>
         <td><label class="switch"><input type="checkbox" data-toggle="soldOut" ${p.soldOut ? "checked" : ""}></label></td>
-        <td class="actions"><button class="btn btn-sm btn-soft" data-edit>Sửa</button> <button class="icon-btn" data-copy title="Nhân bản">⧉</button> <button class="icon-btn" data-del title="Xoá">🗑</button></td>
-      </tr>`).join("") : `<tr><td colspan="8"><div class="empty"><div class="em-ic">🧋</div>Chưa có món nào${c.categories.length ? "" : " — hãy tạo danh mục trước"}</div></td></tr>`;
+        <td class="actions"><button class="btn btn-sm btn-soft" data-edit>Sửa</button> <button class="icon-btn" data-copy title="Nhân bản"><i class='fa-solid fa-copy'></i></button> <button class="icon-btn" data-del title="Xoá"><i class='fa-solid fa-trash-can'></i></button></td>
+      </tr>`).join("") : `<tr><td colspan="8"><div class="empty"><div class="em-ic"><i class='fa-solid fa-mug-hot'></i></div>Chưa có món nào${c.categories.length ? "" : " — hãy tạo danh mục trước"}</div></td></tr>`;
   };
   draw();
   ctx.onCatalog(draw);
@@ -90,12 +90,12 @@ function editProduct(p, ctx) {
       <input class="input" data-k="name" placeholder="Size (M, L… để trống nếu 1 cỡ)" value="${esc(s.name || "")}">
       <input class="input" data-k="price" inputmode="numeric" placeholder="Giá bán" value="${s.price ? num(s.price) : ""}">
       <input class="input" data-k="cost" inputmode="numeric" placeholder="Giá vốn (tuỳ chọn)" value="${s.cost ? num(s.cost) : ""}">
-      <button class="icon-btn" data-rm title="Xoá size">✕</button></div>`;
+      <button class="icon-btn" data-rm title="Xoá size"><i class='fa-solid fa-xmark'></i></button></div>`;
   const m = openModal(`
     <div class="img-pick mb-3">
       <img id="pimg" src="${uploaded || productImage({ ...p, image }, {})}" alt="">
       <div class="col" style="gap:6px">
-        <label class="btn btn-outline btn-sm">📷 Tải ảnh lên<input type="file" accept="image/*" id="file" hidden></label>
+        <label class="btn btn-outline btn-sm"><i class='fa-solid fa-camera'></i> Tải ảnh lên<input type="file" accept="image/*" id="file" hidden></label>
         <select class="input input-sm" id="builtin"><option value="">— hoặc chọn ảnh có sẵn —</option>${MENU_IMAGES.map((f) => `<option ${f === image ? "selected" : ""}>${f}</option>`).join("")}</select>
         <button class="btn btn-ghost btn-sm" id="noimg" type="button">Bỏ ảnh</button>
       </div>
