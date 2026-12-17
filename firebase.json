@@ -8,12 +8,17 @@
       "firebase.json",
       "database.rules.json",
       "**/.*",
+      ".*/**",
+      "**/.*/**",
       "**/node_modules/**",
       "README.md",
       "NewMenuMer.png",
       "assets/images/**",
       "tests/**",
-      "**/._*"
+      "**/._*",
+      "demo/**",
+      "**/*.log",
+      "**/*.docx"
     ],
     "headers": [
       {
